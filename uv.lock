@@ -478,6 +478,7 @@ name = "potholes"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
+    { name = "branca" },
     { name = "folium" },
     { name = "geopandas" },
     { name = "pandas" },
@@ -486,6 +487,7 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
+    { name = "branca", specifier = ">=0.8.2" },
     { name = "folium", specifier = ">=1.0.0" },
     { name = "geopandas", specifier = ">=1.2.0" },
     { name = "pandas", specifier = ">=3.1.1" },

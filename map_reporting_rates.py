@@ -4,7 +4,7 @@ import pandas as pd
 import geopandas as gpd
 import folium
 import branca.colormap as bcm
-from branca.element import Element
+from branca.element import Element, Figure
 
 DB_PATH = "stl_potholes.db"
 OUT_HTML = "stl_reporting_rates_map.html"
@@ -286,7 +286,11 @@ toggle_js = (
     .replace("__RADIO_HTML__", radio_html_json)
 )
 
-m.get_root().html.add_child(Element(legend_html + toggle_js))
+# get_root() is typed as Element, but for a Map it's always the Figure that
+# owns the .html container — narrow the type for the checker.
+root = m.get_root()
+assert isinstance(root, Figure)
+root.html.add_child(Element(legend_html + toggle_js))
 
 m.save(OUT_HTML)
 print(f"Saved {OUT_HTML}")
