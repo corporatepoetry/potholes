@@ -45,9 +45,21 @@ Same correlations computed against the residential-only rate (`Residnl` reports 
 | pct_no_internet_hh | -0.199 |
 | pct_nso_reported | 0.24 |
 
+## 3a. Income vs. reporting behavior — significance tests
+
+Spearman rank correlation of `median_hh_income` against the three headline metrics (two-sided p-values; n = tracts with both values):
+
+| Metric | Spearman ρ | p-value | n |
+|---|---|---|---|
+| Underreporting risk | -0.362 | 2.01e-04 | 101 |
+| Underreporting risk (residential) | -0.146 | 1.46e-01 | 101 |
+| % reports from public | 0.444 | 3.22e-06 | 101 |
+
+Negative ρ on the underreporting-risk metrics means higher-income tracts are *less* likely to be flagged (more reports per mile); positive ρ on `% reports from public` means wealthier tracts skew toward resident-initiated channels over city-staff canvassing.
+
 ## 3b. Street-class composition of reporting
 
-CSB classifies reports as `Residnl` / `Major St` / `Alley`; TIGER `MTFCC` codes give matching street mileage. Citywide:
+CSB<sup>1</sup> classifies reports as `Residnl` / `Major St` / `Alley`; TIGER `MTFCC` codes give matching street mileage. Citywide:
 
 | Class | Reports | Road miles | Reports/mile |
 |---|---|---|---|
@@ -141,3 +153,7 @@ Near-zero pre-2013 volumes reflect CSB data coverage onset rather than pothole-f
 - `reports_per_road_mile` assumes uniform road condition per mile of street; a low rate can reflect genuinely good pavement, not only low reporting propensity.
 - Reporting-gap estimates compare each tract to the *citywide* rate and should be read as an upper bound, not a forecast.
 - `outreach_priority` is a heuristic ranking for resource allocation, not a causal estimate of underreporting.
+
+---
+
+*<sup>1</sup> CSB: Citizens' Service Bureau — the City of St. Louis's 311-style intake and dispatch system for non-emergency service requests; every record in this dataset is a CSB service-request record.*

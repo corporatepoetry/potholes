@@ -52,7 +52,17 @@ reports = pd.read_sql(
               SUM(CASE WHEN DESCRIPTION LIKE '%Alley%' THEN 1 ELSE 0 END)
                   AS alley_reports,
               SUM(CASE WHEN DESCRIPTION LIKE '%Resid%' THEN 1 ELSE 0 END)
-                  AS resid_reports
+                  AS resid_reports,
+              -- city-employee-initiated channels
+              SUM(CASE WHEN CALLERTYPE IN ('NSO', 'INTERNAL', 'DEPT_REF')
+                       THEN 1 ELSE 0 END) AS staff_reports,
+              -- resident-initiated channels; NULL/INDETERMINATE/OTHER are
+              -- unattributable and excluded from the pct_public denominator
+              SUM(CASE WHEN CALLERTYPE IS NOT NULL
+                        AND CALLERTYPE NOT IN
+                            ('NSO', 'INTERNAL', 'DEPT_REF',
+                             'INDETERMINATE', 'OTHER')
+                       THEN 1 ELSE 0 END) AS public_reports
        FROM potholes WHERE tract_geoid IS NOT NULL GROUP BY tract_geoid""",
     conn,
 )
@@ -80,6 +90,8 @@ gdf["total_reports"] = gdf["total_reports"].fillna(0)
 for c in ("major", "resid", "alley"):
     gdf[f"{c}_road_miles"] = gdf[f"{c}_road_miles"].fillna(0)
     gdf[f"{c}_reports"] = gdf[f"{c}_reports"].fillna(0)
+gdf["staff_reports"] = gdf["staff_reports"].fillna(0)
+gdf["public_reports"] = gdf["public_reports"].fillna(0)
 gdf["road_miles"] = gdf["road_miles"].fillna(0)
 gdf["reports_per_road_mile"] = gdf["total_reports"] / gdf["road_miles"].replace(0, pd.NA)
 gdf["reports_per_1k_residents"] = gdf["total_reports"] / gdf["total_pop"] * 1000
@@ -106,6 +118,13 @@ gdf["resid_to_major_rate_ratio"] = pd.to_numeric(
 gdf["resid_underreporting_risk"] = (
     1 - gdf["resid_rpts_per_resid_mile"].rank(pct=True)
 )
+# Share of reports filed via resident channels (web/phone/email/...) among
+# reports whose caller type could be attributed to public vs city staff
+identified = gdf["public_reports"] + gdf["staff_reports"]
+gdf["pct_public"] = pd.to_numeric(
+    100 * gdf["public_reports"] / identified.replace(0, pd.NA),
+    errors="coerce",
+)
 # Only ~24 tracts have >= 1 mile of major-class road — mask unstable ratios
 enough_major = gdf["major_road_miles"] >= 1.0
 gdf.loc[
@@ -118,6 +137,7 @@ METRIC_COLS = [
     "pct_zero_vehicle_hh", "pct_no_internet_hh", "underreporting_risk",
     "resid_reports", "resid_road_miles", "resid_rpts_per_resid_mile",
     "resid_to_major_rate_ratio", "resid_underreporting_risk",
+    "pct_public", "public_reports", "staff_reports",
 ]
 for c in METRIC_COLS:
     gdf[c] = pd.to_numeric(gdf[c], errors="coerce").round(2)
@@ -133,13 +153,19 @@ TOOLTIP_ALIASES = [
     "% zero-vehicle HH", "% no-internet HH", "Underreporting risk (0-1)",
     "Residential reports", "Residential road miles",
     "Resid. rpts/resid. mile", "Resid./major rate ratio",
-    "Underreporting risk, resid. (0-1)",
+    "Underreporting risk, resid. (0-1)", "% reports from public",
+    "Public-channel reports", "Staff-channel reports",
 ]
 
 # --- 5. Layered choropleth -------------------------------------------------------
-m = folium.Map(location=[38.627, -90.24], zoom_start=11, tiles=None)
+m = folium.Map(location=[38.627, -90.24], zoom_start=12, tiles=None)
 folium.TileLayer("Esri.WorldStreetMap", name="Esri Streets").add_to(m)
 folium.TileLayer("Esri.WorldImagery", name="Esri Satellite", show=False).add_to(m)
+
+# Frame the initial view on the St. Louis tract extent (= city limits);
+# total_bounds is [minx, miny, maxx, maxy] -> leaflet needs [[s, w], [n, e]]
+minx, miny, maxx, maxy = gdf_ll.total_bounds
+m.fit_bounds([[miny, minx], [maxy, maxx]])
 
 LAYERS = [
     ("reports_per_road_mile", "Reports per road mile", "PuRd_09",
@@ -159,6 +185,10 @@ LAYERS = [
      "residential reporting from major-street mileage"),
     ("median_hh_income", "Median household income ($)", "YlGn_09",
      "Context layer — compare against underreporting risk"),
+    ("pct_public", "% reports from public", "RdYlGn_09",
+     "Share of channel-identified reports filed by residents; city-staff "
+     "channels (NSO, INTERNAL, DEPT_REF) make up the rest — LOW values flag "
+     "staff-driven reporting where resident 311 engagement lags"),
 ]
 
 legends = []

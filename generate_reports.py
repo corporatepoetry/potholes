@@ -8,6 +8,7 @@ additional (currently unreported) potholes.
 import sqlite3
 import pandas as pd
 import geopandas as gpd
+from scipy.stats import spearmanr
 
 DB_PATH = "stl_potholes.db"
 OUT_MD = "analysis_report.md"
@@ -65,7 +66,15 @@ tract_stats = pd.read_sql(
               SUM(CASE WHEN DESCRIPTION LIKE '%Alley%' THEN 1 ELSE 0 END)
                   AS alley_reports,
               SUM(CASE WHEN DESCRIPTION LIKE '%Resid%' THEN 1 ELSE 0 END)
-                  AS resid_reports
+                  AS resid_reports,
+              -- same public/staff channel split as map_reporting_rates.py
+              SUM(CASE WHEN CALLERTYPE IN ('NSO', 'INTERNAL', 'DEPT_REF')
+                       THEN 1 ELSE 0 END) AS staff_reports,
+              SUM(CASE WHEN CALLERTYPE IS NOT NULL
+                        AND CALLERTYPE NOT IN
+                            ('NSO', 'INTERNAL', 'DEPT_REF',
+                             'INDETERMINATE', 'OTHER')
+                       THEN 1 ELSE 0 END) AS public_reports
        FROM potholes WHERE tract_geoid IS NOT NULL GROUP BY tract_geoid""",
     conn,
 )
@@ -121,6 +130,8 @@ for c in ("major", "resid", "alley", "other"):
     g[f"{c}_road_miles"] = g[f"{c}_road_miles"].fillna(0)
 for c in ("major", "resid", "alley"):
     g[f"{c}_reports"] = g[f"{c}_reports"].fillna(0)
+g["staff_reports"] = g["staff_reports"].fillna(0)
+g["public_reports"] = g["public_reports"].fillna(0)
 g["reports_per_road_mile"] = g["total_reports"] / g["road_miles"].replace(0, pd.NA)
 g["reports_per_1k_residents"] = g["total_reports"] / g["total_pop"] * 1000
 for num, den, out in [
@@ -148,6 +159,13 @@ g["resid_to_major_rate_ratio"] = pd.to_numeric(
 )
 g["resid_underreporting_risk"] = (
     1 - g["resid_rpts_per_resid_mile"].rank(pct=True)
+)
+# Share of channel-identified reports filed by residents (public) — same
+# definition as the map layer; NULL/INDETERMINATE/OTHER excluded
+identified = g["public_reports"] + g["staff_reports"]
+g["pct_public"] = pd.to_numeric(
+    100 * g["public_reports"] / identified.replace(0, pd.NA),
+    errors="coerce",
 )
 
 # Only ~24 tracts have >= 1 mile of major-class road — ratios on smaller
@@ -184,6 +202,24 @@ spearman = g[["reports_per_road_mile"] + corr_cols].corr("spearman")[
 spearman_resid = g[["resid_rpts_per_resid_mile"] + corr_cols].corr("spearman")[
     "resid_rpts_per_resid_mile"
 ].drop("resid_rpts_per_resid_mile")
+
+# Income correlations with reporting-behavior metrics — Spearman ρ with
+# two-sided p-values (tracts with NULL income or metric dropped pairwise)
+income_metrics = [
+    ("underreporting_risk", "Underreporting risk"),
+    ("resid_underreporting_risk", "Underreporting risk (residential)"),
+    ("pct_public", "% reports from public"),
+]
+income_corr_rows = []
+for col, label in income_metrics:
+    pair = g[["median_hh_income", col]].dropna()
+    rho, p = spearmanr(pair["median_hh_income"], pair[col])
+    income_corr_rows.append(
+        (label, round(rho, 3), f"{p:.2e}", len(pair))
+    )
+income_corr = pd.DataFrame(
+    income_corr_rows, columns=["Metric", "Spearman ρ", "p-value", "n"]
+)
 
 # Class-level citywide stats for the composition narrative
 class_totals = {
@@ -280,9 +316,22 @@ L += [
         })
     ),
     "",
+    "## 3a. Income vs. reporting behavior — significance tests",
+    "",
+    "Spearman rank correlation of `median_hh_income` against the three "
+    "headline metrics (two-sided p-values; n = tracts with both values):",
+    "",
+    md_table(income_corr),
+    "",
+    "Negative ρ on the underreporting-risk metrics means higher-income "
+    "tracts are *less* likely to be flagged (more reports per mile); "
+    "positive ρ on `% reports from public` means wealthier tracts skew "
+    "toward resident-initiated channels over city-staff canvassing.",
+    "",
     "## 3b. Street-class composition of reporting",
     "",
-    "CSB classifies reports as `Residnl` / `Major St` / `Alley`; TIGER `MTFCC` "
+    "CSB<sup>1</sup> classifies reports as `Residnl` / `Major St` / `Alley`; "
+    "TIGER `MTFCC` "
     "codes give matching street mileage. Citywide:",
     "",
     md_table(pd.DataFrame({
@@ -399,6 +448,13 @@ L += [
     "should be read as an upper bound, not a forecast.",
     "- `outreach_priority` is a heuristic ranking for resource allocation, not "
     "a causal estimate of underreporting.",
+    "",
+    "---",
+    "",
+    "*<sup>1</sup> CSB: Citizens' Service Bureau — the City of St. Louis's "
+    "311-style intake and dispatch system for non-emergency service "
+    "requests; every record in this dataset is a CSB service-request "
+    "record.*",
 ]
 
 report = "\n".join(L)

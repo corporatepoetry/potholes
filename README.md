@@ -80,7 +80,22 @@ All raw CSB fields plus two derived columns.
 |---|---|---|
 | `REQUESTID` | INTEGER | CSB request ID — **not unique** in this dataset (71,844 distinct values) |
 | `DATETIMEINIT`, `DATETIMECLOSED`, `DATECANCELLED`, `PRJCOMPLETEDATE` | TIMESTAMP | Report/close/cancel/projected-completion dates. **`PRJCOMPLETEDATE` contains a `1900-01-01` sentinel** and future (scheduled) dates — filter it for analysis |
-| `PROBLEMCODE`, `DESCRIPTION`, `CALLERTYPE`, `STATUS`, `WARD`, `CITY`, `PROBADDRESS`, `PROBZIP`, `SUBMITTO`, `PUBLICRESOLUTION`, `PLAIN_ENGLISH_NAME_FOR_PROBLEMCODE`, `GROUP`, `*_NODE`, `*_ID`, `EXPLANATION`, `DATEINVTDONE` | mixed | Raw CSB fields |
+| `PROBLEMCODE` | TEXT | Request type: `Potholes - Residnl`, `Potholes - Major St`, `Potholes - Alley` (+2 rows with `Resid'l` spelling) |
+| `DESCRIPTION` | TEXT | Same domain as `PROBLEMCODE` — the two mirror each other in this extract |
+| `PLAIN_ENGLISH_NAME_FOR_PROBLEMCODE` | TEXT | Readable label, e.g. `Pothole in a major/arterial street`; frequently blank |
+| `PROBLEMSID` | INTEGER | Numeric problem-type ID (322/323/324/372) matching `PROBLEMCODE` |
+| `CALLERTYPE` | TEXT | Report channel: `WEB`, `PHONE`, `EMAIL`, `NSO` (city staff), `INTERNAL`, `CHAT`, `TWITTER`, `ALD LTR`/`CSB LTR` (letters), `CSB VCML` (voicemail), `SEECLKFX`, `DEPT_REF`, `SLRP`, `OTHER`, `INDETERMINATE`, station/office codes |
+| `STATUS` | TEXT | Workflow state: `CLOSED` (majority), `NEW`, `Pending`, `Disptch`, `CANCEL`/`Cancel`, `WEB` |
+| `WARD` | TEXT | Aldermanic ward `01`–`28` (zero-padded text; some NULLs) |
+| `CITY` | TEXT | Almost always `St. Louis`; a few junk values (`38`, `Baden`) |
+| `PROBADDRESS` | TEXT | Street address of the reported problem |
+| `PROBADDTYPE` | TEXT | Address-type code: `A` or `B` |
+| `PROBZIP` | TEXT | ZIP code of the problem location |
+| `SUBMITTO` | TEXT | Department the request was routed to — mostly `STREET DIVISION, 514`/`STREET DEPT, 510`; some `MODOT`, `WATER DIV`, `TRAFFIC DIVISION`, etc. |
+| `PUBLICRESOLUTION` | TEXT | Free-text outcome: `work completed`, `asphalted`, `repairs made`, `no problem found`, `referred to ...`, etc. |
+| `DATEINVTDONE` | TEXT | Investigation-completed date — **stored as TEXT** (not in the import's parse list); cast in queries if needed |
+| `GROUP`, `PARENT_NODE`/`PARENT_ID`, `GRANDPARENT_NODE`/`GRANDPARENT_ID` | mixed | CSB problem taxonomy — constant here: `Right of Way Issues` → `Right of Way Repair` (IDs 1187/1189) |
+| `EXPLANATION` | REAL | Always NULL in this extract |
 | `SRX`, `SRY` | REAL | **EPSG:3857** (Web Mercator) coordinates, not lon/lat |
 | `NEIGHBORHOOD` | REAL | Neighborhood number stored as float — `CAST(NEIGHBORHOOD AS INTEGER)` to join |
 | `source_file` | TEXT | Yearly CSV this row came from (e.g. `2008.csv`) |
@@ -105,7 +120,7 @@ Columns listed in the ACS table above, plus `state`/`county`/`tract` FIPS and `G
 
 ## Methodology — `stl_reporting_rates_map.html`
 
-Interactive folium/Leaflet map with seven toggleable tract choropleths, per-layer
+Interactive folium/Leaflet map with eight toggleable tract choropleths, per-layer
 HTML legends, and hover tooltips. Pipeline in `map_reporting_rates.py`:
 
 1. **Tract polygons** — `stl_tracts_shp` filtered to `COUNTYFP = '510'`.
@@ -141,6 +156,12 @@ HTML legends, and hover tooltips. Pipeline in `map_reporting_rates.py`:
      major denominator is tiny for most tracts).
    - `resid_underreporting_risk` = `1 − rank(pct=True)` of
      `resid_rpts_per_resid_mile` — residential-only underreporting percentile.
+   - `pct_public` = `public_reports / (public_reports + staff_reports) × 100` —
+     share of channel-identified reports filed by residents. Staff channels =
+     `NSO`, `INTERNAL`, `DEPT_REF`; unattributable `CALLERTYPE`s (`NULL`,
+     `INDETERMINATE`, `OTHER`) are excluded from the denominator. Low values
+     flag tracts where reporting is driven by city canvassing rather than
+     resident 311 engagement.
 5. **Rendering** — each metric is a `folium.FeatureGroup` choropleth (branca
    linear colormaps, NULL → grey). Choropleths are **mutually exclusive** via a
    custom Leaflet control with real radio inputs (metrics are excluded from the
