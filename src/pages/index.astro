@@ -1,0 +1,88 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import MapEmbed from '../components/MapEmbed.astro';
+import ReportCTA from '../components/ReportCTA.astro';
+---
+<BaseLayout title="The Problem">
+  <h1>St. Louis Has a Pothole Problem. It Also Has a Reporting Problem.</h1>
+  <p>
+    Anyone who drives in the City of St. Louis knows the cost of crumbling streets: blown tires, bent rims, and suspension repairs.
+    The City already has a solid system for reporting and repairing potholes. The problem is that not enough residents know about it or use it,
+    and the neighborhoods with the worst roads report the least.
+  </p>
+
+  <ReportCTA />
+
+  <h2>Scope of the Problem</h2>
+  <p>
+    Potholes and pavement deterioration across the city's streets and alleys produced <strong>75,242 pothole reports</strong> to
+    the City's Citizens' Service Bureau (CSB) between 2008 and 2026.
+  </p>
+  <p>Two factors have been suggested as making conditions worse in recent years:</p>
+  <ul>
+    <li><strong>COVID-19 restrictions:</strong> social distancing for city employees and related limits reduced the City's capacity to treat road issues.</li>
+    <li><strong>Winter storm response:</strong> budget limits, and possibly poor management, slowed snow and ice clearing and let storms do more damage to streets.</li>
+  </ul>
+  <!-- TODO (draft note): both factors above are speculative; find more definitive sources before publishing. -->
+
+  <h2>Why It Matters</h2>
+  <div class="grid">
+    <div class="card">
+      <div class="stat">$27 billion+</div>
+      <p>Damage from potholes cost U.S. consumers and insurers over a five-year period. In the same survey, <strong>50% of U.S. car owners</strong> reported vehicle damage from potholes.</p>
+    </div>
+    <div class="card">
+      <div class="stat">~2%</div>
+      <p>Increase in fuel use caused by rougher roads. Rough pavement also wears out tires faster and raises suspension repair and maintenance costs.</p>
+    </div>
+    <div class="card">
+      <div class="stat">2×</div>
+      <p>Environmental Justice (EJ) and disadvantaged neighborhoods are twice as likely to be near poor-condition roads (21% vs. 10%).</p>
+    </div>
+  </div>
+  <p>
+    These costs are not shared equally. Some St. Louis inner-city neighborhoods and wards, especially north of Delmar Boulevard, qualify as EJ communities.
+    For residents in tight financial situations, an unexpected tire or suspension repair can be devastating.
+  </p>
+
+  <h2>The City's Existing Services Are Pretty Good</h2>
+  <ul>
+    <li><strong>Reporting and follow-up already exist:</strong> residents can report potholes to the CSB online or by phone, and reports are tracked through to repair.</li>
+    <li><strong>Reported potholes get fixed:</strong> the large majority of reports in the City's records end in a completed repair.</li>
+    <!-- Draft note: "Resolution of reported issues is timely." The data shows a mean of 34.0 days from report to close for requests that weren't cancelled; consider a median figure before stating this. -->
+    <li><strong>The data is public:</strong> the City publishes a <a href="https://stlcity.maps.arcgis.com/apps/mapviewer/index.html?webmap=f634bd1e65bd4d7e9f92650f47219db4" target="_blank" rel="noopener">map of reported and repaired potholes</a> along with its full service-request history.</li>
+  </ul>
+
+  <h2>The Real Gap: Awareness and Reporting</h2>
+  <p>
+    The City can only fix potholes it knows about. Disadvantaged communities report problems less often, even though they need road repairs more:
+  </p>
+  <ul>
+    <li><strong>Less internet access</strong> means fewer reports. In St. Louis, the share of households without internet is the strongest predictor of a low reporting rate among the variables tested.</li>
+    <li><strong>Less phone access</strong> means fewer reports. Phone calls have historically made up most citizen reports in less affluent neighborhoods.</li>
+  </ul>
+  <p>
+    The lowest-income quarter of St. Louis census tracts files a median of <strong>94 reports per road mile</strong>. The highest-income quarter files <strong>156</strong>.
+  </p>
+
+  <h2>Explore the Data</h2>
+  <p>
+    This map combines the City's pothole reports with U.S. Census data (road miles, household income, population, internet access, and more) for each census tract.
+    The written report on the <a href="/findings">Data &amp; Findings</a> page explains what the data shows.
+  </p>
+  <MapEmbed />
+
+  <h2>What Can Be Done</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Awareness Through Media</h3>
+      <p>Billboards, post-repair signage, and a social media campaign that tell residents, especially in low-reporting neighborhoods, how easy it is to report a pothole.</p>
+      <a href="/advocacy">See the campaign →</a>
+    </div>
+    <div class="card">
+      <h3>Municipal Involvement</h3>
+      <p>A proposal and petition asking the City to fund the campaign. The cost is modest, and the potential benefit for every St. Louis driver is large.</p>
+      <a href="/municipal-action">See the plan →</a>
+    </div>
+  </div>
+</BaseLayout>

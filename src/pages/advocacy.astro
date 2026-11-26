@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ReportCTA from '../components/ReportCTA.astro';
+---
+<BaseLayout title="Awareness Campaign">
+  <h1>Solution: Awareness Through Media</h1>
+  <p>
+    St. Louis doesn't need a new reporting system. It needs more residents to use the one it already has.
+    This campaign has <strong>two audiences</strong>. Each of its <strong>three genres</strong> is a proposal to <strong>municipal authorities</strong> for
+    City-funded media aimed at <strong>community members</strong>. Every piece points to the same thing:
+    a QR code, a short URL, and a phone number for reporting a pothole.
+  </p>
+
+  <ReportCTA />
+
+  <div class="grid">
+    <div class="card">
+      <h3>Genre 1: Billboards</h3>
+      <p><strong>Audience:</strong> Community members. Erected by the City.</p>
+      <p><strong>Design:</strong> Simple billboards with a QR code, a short URL, and the CSB phone number.</p>
+      <p><strong>Placement:</strong> Targeted at the areas where underreporting is likely, using the priority census tracts identified in the <a href="/findings">data analysis</a>.
+        Billboard space is likely to cost the least in exactly those areas.</p>
+      <!-- Drop mockup image in public/images/billboard.png and uncomment: -->
+      <!-- <img src="/images/billboard.png" alt="Billboard mockup" style="width:100%; border-radius:6px; margin-top:0.5rem;" /> -->
+    </div>
+    <div class="card">
+      <h3>Genre 2: Post-Repair Signage</h3>
+      <p><strong>Audience:</strong> Community members. Left by City repair crews after a successful road repair.</p>
+      <p><strong>Design:</strong> Disposable, upright cardboard signs with a QR code, short URL, and phone number, for example: <em>"Another pothole fixed by City of St. Louis!"</em></p>
+      <ul>
+        <li>Good PR for municipal services, because it shows the work is being done.</li>
+        <li>May be the first time some drivers learn that reporting services exist and are available to them.</li>
+      </ul>
+      <!-- <img src="/images/signage.png" alt="Post-repair sign mockup" style="width:100%; border-radius:6px; margin-top:0.5rem;" /> -->
+    </div>
+    <div class="card">
+      <h3>Genre 3: Social Media Campaign</h3>
+      <p><strong>Audience:</strong> Community members, citywide.</p>
+      <p><strong>Design:</strong> A viral video campaign that draws attention to potholes and spreads the word that residents can report road issues, and that reported potholes get fixed.</p>
+      <!-- <video src="/media/campaign.mp4" controls style="width:100%; border-radius:6px; margin-top:0.5rem;"></video> -->
+    </div>
+  </div>
+
+  <h2>Why These Genres?</h2>
+  <p>
+    Research on 311-style reporting systems shows that residents in disadvantaged neighborhoods report problems less often, even though their roads tend to be in worse shape.
+    Residents with less internet or phone access are especially unlikely to report.
+    Billboards and street signs reach drivers where the problem actually is, on the road, without needing them to already know the City's website.
+    A social media campaign adds reach across the whole city at low cost.
+  </p>
+  <p>
+    All three genres work best when the City funds and runs them. <a href="/municipal-action">See the proposal for municipal involvement →</a>
+  </p>
+</BaseLayout>
