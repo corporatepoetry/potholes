@@ -1,0 +1,42 @@
+# EJ community query:
+WITH tract_ej AS (
+    SELECT 
+        GEOID,
+        total_pop,
+        CASE 
+            WHEN (1.0 * (race_universe - non_hispanic_white) / NULLIF(race_universe, 0)) >= 0.40
+              OR (median_hh_income > 0 AND median_hh_income <= 44500)
+            THEN 1 ELSE 0 
+        END AS is_ej_tract
+    FROM stl_acs_demographics
+    WHERE total_pop > 0
+),
+pop_summary AS (
+    SELECT 
+        is_ej_tract,
+        COUNT(GEOID) AS tract_count,
+        SUM(total_pop) AS true_population
+    FROM tract_ej
+    GROUP BY is_ej_tract
+),
+ticket_summary AS (
+    SELECT 
+        e.is_ej_tract,
+        COUNT(p.REQUESTID) AS total_pothole_reports,
+        ROUND(AVG(CASE WHEN p.DATECANCELLED IS NULL AND p.repair_days >= 0 THEN p.repair_days END), 2) AS avg_repair_days,
+        ROUND(100.0 * SUM(CASE WHEN p.CALLERTYPE = 'NSO' THEN 1 ELSE 0 END) / NULLIF(COUNT(p.REQUESTID), 0), 1) AS pct_staff_reported
+    FROM tract_ej e
+    LEFT JOIN potholes p ON e.GEOID = p.tract_geoid
+    GROUP BY e.is_ej_tract
+)
+SELECT 
+    CASE WHEN p.is_ej_tract = 1 THEN 'EJ Area' ELSE 'Non-EJ Area' END AS area_classification,
+    p.is_ej_tract,
+    p.tract_count,
+    p.true_population,
+    t.total_pothole_reports,
+    ROUND(1000.0 * t.total_pothole_reports / p.true_population, 2) AS true_reports_per_1k_residents,
+    t.avg_repair_days,
+    t.pct_staff_reported
+FROM pop_summary p
+JOIN ticket_summary t ON p.is_ej_tract = t.is_ej_tract;
