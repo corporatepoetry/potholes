@@ -1,15 +1,27 @@
 ---
-const { src = "/maps/stl_reporting_rates_map.html", title = "St. Louis Pothole Reporting Rates by Census Tract" } = Astro.props;
+interface Props {
+  src?: string;
+  title?: string;
+  caption?: string;
+}
+
+const {
+  src = '/maps/stl_reporting_rates_map.html',
+  title = 'St. Louis Pothole Reporting Rates by Census Tract',
+  caption = '75,242 city pothole reports (2008–2026) joined with U.S. Census tract data. Use the layer switcher to compare reporting rates, underreporting risk, internet access, and median income.',
+} = Astro.props;
 ---
-<figure style="margin: 1.75rem 0;">
+
+<figure class="my-7">
   <iframe
     src={src}
     title={title}
-    style="width: 100%; height: 1000px; border: 1px solid #d1d5db; border-radius: 8px;"
-    loading="lazy"
-  ></iframe>
-  <figcaption style="font-size: 0.9rem; color: #4b5563; margin-top: 0.5rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;">
-    <span>75,242 city pothole reports (2008–2026) joined with U.S. Census tract data. Use the layer switcher to compare reporting rates, underreporting risk, internet access, and median income.</span>
-    <a href={src} target="_blank" rel="noopener">Open full-screen map ↗</a>
+    class="w-full h-[1000px] border border-slate-300 dark:border-slate-700 rounded-lg"
+    loading="lazy"></iframe>
+  <figcaption class="text-sm text-muted mt-2 flex justify-between flex-wrap gap-2">
+    <span>{caption}</span>
+    <a href={src} target="_blank" rel="noopener" class="text-primary dark:text-blue-400 hover:underline"
+      >Open full-screen map ↗</a
+    >
   </figcaption>
 </figure>

@@ -1,0 +1,15 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+
+const metadata = { title: 'Page Not Found' };
+---
+
+<Layout metadata={metadata}>
+  <section class="px-4 py-16 sm:px-6 mx-auto lg:px-8 lg:py-20 max-w-2xl text-center">
+    <h1 class="font-bold font-heading text-5xl md:text-6xl leading-tighter tracking-tighter text-heading">404</h1>
+    <p class="mt-4 text-xl text-muted">This page doesn't exist — but the pothole you're looking for probably does.</p>
+    <p class="mt-8">
+      <a class="text-primary dark:text-blue-400 hover:underline" href="/">Back to the homepage</a>
+    </p>
+  </section>
+</Layout>

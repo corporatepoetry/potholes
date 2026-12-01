@@ -1,83 +1,239 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import MapEmbed from '../components/MapEmbed.astro';
-import ReportCTA from '../components/ReportCTA.astro';
+import Layout from '~/layouts/PageLayout.astro';
+
+import Hero from '~/components/widgets/Hero.astro';
+import Stats from '~/components/widgets/Stats.astro';
+import Features from '~/components/widgets/Features.astro';
+import Features2 from '~/components/widgets/Features2.astro';
+import Content from '~/components/widgets/Content.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+import Note from '~/components/widgets/Note.astro';
+
+const metadata = {
+  title: 'St. Louis Has a Pothole Problem — and a Reporting Problem',
+};
+
+const reportHowTo =
+  'Report it to the Citizens\' Service Bureau: <a class="text-primary dark:text-blue-400 underline" href="https://www.stlouis-mo.gov/government/departments/public-safety/neighborhood-stabilization-office/citizens-service-bureau/csb-request-submit.cfm" target="_blank" rel="noopener">online form</a> or <a class="text-primary dark:text-blue-400 underline" href="tel:+13146224800">314-622-4800</a>';
 ---
-<BaseLayout title="The Problem">
-  <h1>St. Louis Has a Pothole Problem. It Also Has a Reporting Problem.</h1>
-  <p>
-    Anyone who drives in the City of St. Louis knows the cost of crumbling streets: blown tires, bent rims, and suspension repairs.
-    The City already has a solid system for reporting and repairing potholes. The problem is that not enough residents know about it or use it,
-    and the neighborhoods with the worst roads report the least.
-  </p>
 
-  <ReportCTA />
+<Layout metadata={metadata}>
+  <!-- Hero Widget ******************* -->
 
-  <h2>Scope of the Problem</h2>
-  <p>
-    Potholes and pavement deterioration across the city's streets and alleys produced <strong>75,242 pothole reports</strong> to
-    the City's Citizens' Service Bureau (CSB) between 2008 and 2026.
-  </p>
-  <p>Two factors have been suggested as making conditions worse in recent years:</p>
-  <ul>
-    <li><strong>COVID-19 restrictions:</strong> social distancing for city employees and related limits reduced the City's capacity to treat road issues.</li>
-    <li><strong>Winter storm response:</strong> budget limits, and possibly poor management, slowed snow and ice clearing and let storms do more damage to streets.</li>
-  </ul>
-  <!-- TODO (draft note): both factors above are speculative; find more definitive sources before publishing. -->
+  <Hero
+    tagline="St. Louis City · CSB records 2008–2026"
+    actions={[
+      {
+        variant: 'primary',
+        text: 'Report a Pothole',
+        href: 'https://www.stlouis-mo.gov/government/departments/public-safety/neighborhood-stabilization-office/citizens-service-bureau/csb-request-submit.cfm',
+        target: '_blank',
+        icon: 'tabler:external-link',
+      },
+      { text: 'See the data', href: '/findings' },
+    ]}
+  >
+    <Fragment slot="title">
+      St. Louis Has a Pothole Problem.<br />
+      It Also Has a <span class="text-accent dark:text-white">Reporting Problem</span>.
+    </Fragment>
 
-  <h2>Why It Matters</h2>
-  <div class="grid">
-    <div class="card">
-      <div class="stat">$27 billion+</div>
-      <p>Damage from potholes cost U.S. consumers and insurers over a five-year period. In the same survey, <strong>50% of U.S. car owners</strong> reported vehicle damage from potholes.</p>
+    <Fragment slot="subtitle">
+      Anyone who drives in the City of St. Louis knows the cost of crumbling streets: blown tires, bent rims, and
+      suspension repairs. The City already has a solid system for reporting and repairing potholes — but not enough
+      residents know about it or use it, and the neighborhoods with the worst roads report the least.
+    </Fragment>
+  </Hero>
+
+  <!-- Note Widget ******************* -->
+
+  <Note title="See a pothole?" description={reportHowTo} />
+
+  <!-- Features Widget *************** -->
+
+  <Features
+    id="scope"
+    tagline="Scope of the Problem"
+    title="75,242 pothole reports — and counting"
+    subtitle="Potholes and pavement deterioration across the city's streets and alleys produced 75,242 reports to the City's Citizens' Service Bureau (CSB) between 2008 and 2026. Two factors may have made conditions worse in recent years:"
+    items={[
+      {
+        title: 'COVID-19 restrictions',
+        description:
+          "Social distancing for city employees and related limits reduced the City's capacity to treat road issues.",
+        icon: 'tabler:virus',
+      },
+      {
+        title: 'Winter storm response',
+        description:
+          'Budget limits, and possibly poor management, slowed snow and ice clearing and let storms do more damage to streets.',
+        icon: 'tabler:snowflake',
+      },
+    ]}
+  />
+
+  <!-- Stats Widget ****************** -->
+
+  <Stats
+    title="Why It Matters"
+    subtitle="The costs of bad roads are real — and they are not shared equally."
+    stats={[
+      {
+        title:
+          'Pothole damage cost U.S. consumers and insurers over five years; 50% of car owners reported vehicle damage',
+        amount: '$27B+',
+      },
+      {
+        title: 'Increase in fuel use caused by rougher roads, plus faster tire wear and higher suspension repair costs',
+        amount: '~2%',
+      },
+      {
+        title: 'EJ and disadvantaged neighborhoods are twice as likely to be near poor-condition roads (21% vs. 10%)',
+        amount: '2×',
+      },
+    ]}
+  />
+
+  <Content
+    isAfterContent
+    items={[
+      {
+        title: 'Costs are not shared equally',
+        description:
+          'Some St. Louis inner-city neighborhoods and wards, especially north of Delmar Boulevard, qualify as Environmental Justice communities. For residents in tight financial situations, an unexpected tire or suspension repair can be devastating.',
+        icon: 'tabler:scale',
+      },
+    ]}
+  />
+
+  <!-- Features2 Widget: what the city already does -->
+
+  <Features2
+    title="The City's Existing Services Are Pretty Good"
+    subtitle="The infrastructure for fixing potholes already exists. The gap is elsewhere."
+    tagline="What works"
+    columns={3}
+    items={[
+      {
+        title: 'Reporting and follow-up exist',
+        description:
+          'Residents can report potholes to the CSB online or by phone, and reports are tracked through to repair.',
+        icon: 'tabler:clipboard-check',
+      },
+      {
+        title: 'Reported potholes get fixed',
+        description: "The large majority of reports in the City's records end in a completed repair.",
+        icon: 'tabler:checklist',
+      },
+      {
+        title: 'The data is public',
+        description:
+          'The City publishes a map of reported and repaired potholes along with its full service-request history.',
+        icon: 'tabler:map-2',
+        callToAction: {
+          text: "Open the City's map",
+          href: 'https://stlcity.maps.arcgis.com/apps/mapviewer/index.html?webmap=f634bd1e65bd4d7e9f92650f47219db4',
+          target: '_blank',
+          variant: 'link',
+        },
+      },
+    ]}
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-blue-50 dark:bg-transparent"></div>
+    </Fragment>
+  </Features2>
+
+  <!-- Content Widget: the real gap -->
+
+  <Content
+    isReversed
+    tagline="The Real Gap"
+    title="Awareness and Reporting"
+    subtitle="The City can only fix potholes it knows about. Disadvantaged communities report problems less often, even though they need road repairs more."
+    items={[
+      {
+        title: 'Less internet access means fewer reports',
+        description:
+          'In St. Louis, the share of households without internet is the strongest predictor of a low reporting rate among the variables tested.',
+        icon: 'tabler:wifi-off',
+      },
+      {
+        title: 'Less phone access means fewer reports',
+        description: 'Phone calls have historically made up most citizen reports in less affluent neighborhoods.',
+        icon: 'tabler:phone-off',
+      },
+    ]}
+  >
+    <Fragment slot="content">
+      The lowest-income quarter of St. Louis census tracts files a median of
+      <strong>94 reports per road mile</strong>. The highest-income quarter files <strong>156</strong>.
+    </Fragment>
+
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-blue-50 dark:bg-transparent"></div>
+    </Fragment>
+  </Content>
+
+  <!-- Facebook reel embed -->
+
+  <section class="px-4 py-8 sm:px-6 mx-auto lg:px-8 max-w-4xl">
+    <div class="text-center">
+      <iframe
+        src="https://www.facebook.com/plugins/video.php?height=476&href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1314382107481055%2F&show_text=false&width=267&t=0"
+        width="512"
+        height="913"
+        class="border-0 overflow-hidden max-w-full mx-auto"
+        scrolling="no"
+        allowfullscreen={true}
+        allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+        title="Pothole awareness video"></iframe>
     </div>
-    <div class="card">
-      <div class="stat">~2%</div>
-      <p>Increase in fuel use caused by rougher roads. Rough pavement also wears out tires faster and raises suspension repair and maintenance costs.</p>
-    </div>
-    <div class="card">
-      <div class="stat">2×</div>
-      <p>Environmental Justice (EJ) and disadvantaged neighborhoods are twice as likely to be near poor-condition roads (21% vs. 10%).</p>
-    </div>
-  </div>
-  <p>
-    These costs are not shared equally. Some St. Louis inner-city neighborhoods and wards, especially north of Delmar Boulevard, qualify as EJ communities.
-    For residents in tight financial situations, an unexpected tire or suspension repair can be devastating.
-  </p>
+  </section>
 
-  <h2>The City's Existing Services Are Pretty Good</h2>
-  <ul>
-    <li><strong>Reporting and follow-up already exist:</strong> residents can report potholes to the CSB online or by phone, and reports are tracked through to repair.</li>
-    <li><strong>Reported potholes get fixed:</strong> the large majority of reports in the City's records end in a completed repair.</li>
-    <!-- Draft note: "Resolution of reported issues is timely." The data shows a mean of 34.0 days from report to close for requests that weren't cancelled; consider a median figure before stating this. -->
-    <li><strong>The data is public:</strong> the City publishes a <a href="https://stlcity.maps.arcgis.com/apps/mapviewer/index.html?webmap=f634bd1e65bd4d7e9f92650f47219db4" target="_blank" rel="noopener">map of reported and repaired potholes</a> along with its full service-request history.</li>
-  </ul>
+  <!-- Features2 Widget: what can be done -->
 
-  <h2>The Real Gap: Awareness and Reporting</h2>
-  <p>
-    The City can only fix potholes it knows about. Disadvantaged communities report problems less often, even though they need road repairs more:
-  </p>
-  <ul>
-    <li><strong>Less internet access</strong> means fewer reports. In St. Louis, the share of households without internet is the strongest predictor of a low reporting rate among the variables tested.</li>
-    <li><strong>Less phone access</strong> means fewer reports. Phone calls have historically made up most citizen reports in less affluent neighborhoods.</li>
-  </ul>
-  <p>
-    The lowest-income quarter of St. Louis census tracts files a median of <strong>94 reports per road mile</strong>. The highest-income quarter files <strong>156</strong>.
-  </p>
+  <Features2
+    title="What Can Be Done"
+    subtitle="The fix isn't a new reporting system — it's getting more residents to use the one the City already runs."
+    tagline="Two proposals"
+    columns={2}
+    items={[
+      {
+        title: 'Awareness Through Media',
+        description:
+          'Billboards, post-repair signage, and a social media campaign that tell residents — especially in low-reporting neighborhoods — how easy it is to report a pothole.',
+        icon: 'tabler:speakerphone',
+        callToAction: { text: 'See the campaign', href: '/advocacy', variant: 'link' },
+      },
+      {
+        title: 'Municipal Involvement',
+        description:
+          'A proposal and petition asking the City to fund the campaign. The cost is modest, and the potential benefit for every St. Louis driver is large.',
+        icon: 'tabler:building-bank',
+        callToAction: { text: 'See the plan', href: '/municipal-action', variant: 'link' },
+      },
+    ]}
+  />
 
-  <iframe src="https://www.facebook.com/plugins/video.php?height=476&href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1314382107481055%2F&show_text=false&width=267&t=0" width="512" height="913" style="border:none;overflow:hidden" scrolling="no" frameborder="0" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe>
+  <!-- CallToAction Widget *********** -->
 
-  <h2>What Can Be Done</h2>
-  <div class="grid">
-    <div class="card">
-      <h3>Awareness Through Media</h3>
-      <p>Billboards, post-repair signage, and a social media campaign that tell residents, especially in low-reporting neighborhoods, how easy it is to report a pothole.</p>
-      <a href="/advocacy">See the campaign →</a>
-    </div>
-    <div class="card">
-      <h3>Municipal Involvement</h3>
-      <p>A proposal and petition asking the City to fund the campaign. The cost is modest, and the potential benefit for every St. Louis driver is large.</p>
-      <a href="/municipal-action">See the plan →</a>
-    </div>
-  </div>
-</BaseLayout>
+  <CallToAction
+    actions={[
+      {
+        variant: 'primary',
+        text: 'Report a Pothole Now',
+        href: 'https://www.stlouis-mo.gov/government/departments/public-safety/neighborhood-stabilization-office/citizens-service-bureau/csb-request-submit.cfm',
+        target: '_blank',
+        icon: 'tabler:external-link',
+      },
+      { text: 'Explore the data', href: '/findings', variant: 'secondary' },
+    ]}
+  >
+    <Fragment slot="title">The City can only fix what it knows about.</Fragment>
+
+    <Fragment slot="subtitle">
+      Report the next pothole you hit — and help spread the word in the neighborhoods that report the least.
+    </Fragment>
+  </CallToAction>
+</Layout>

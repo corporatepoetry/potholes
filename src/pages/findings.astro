@@ -1,55 +1,87 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import MapEmbed from '../components/MapEmbed.astro';
+import Layout from '~/layouts/PageLayout.astro';
+
+import HeroText from '~/components/widgets/HeroText.astro';
+import Stats from '~/components/widgets/Stats.astro';
+import MapEmbed from '~/components/MapEmbed.astro';
+
 import { Content as AnalysisReport } from '../../analysis_report.md';
+
+const metadata = {
+  title: 'Data & Findings',
+  description:
+    'Where St. Louis underreports potholes: 75,242 CSB reports (2008–2026) joined with U.S. Census tract data on income, poverty, vehicle access, and internet access.',
+};
 ---
-<BaseLayout title="Data & Findings">
-  <h1>Data &amp; Findings: Where St. Louis Underreports Potholes</h1>
-  <p>
-    <strong>Primary research:</strong> The City of St. Louis publishes every pothole report submitted to its Citizens' Service Bureau.
-    This project matched 75,242 of those reports (2008–2026) to U.S. Census tracts. It then compared report counts with each tract's road mileage
-    and its American Community Survey demographics: income, poverty, vehicle access, and internet access.
-  </p>
 
-  <h2>Key Conclusions</h2>
-  <div class="grid">
-    <div class="card">
-      <div class="stat">94 vs. 156</div>
-      <p>Median reports per road mile in the lowest-income vs. highest-income quarter of census tracts.</p>
-    </div>
-    <div class="card">
-      <div class="stat">ρ = −0.41</div>
-      <p>Correlation between a tract's share of households without internet and its reporting rate. It is the strongest of the access barriers tested.</p>
-    </div>
-    <div class="card">
-      <div class="stat">~11,500</div>
-      <p>Additional reports expected if every tract reported at the citywide rate. <strong>42%</strong> of that gap is in just 15 high-priority tracts.</p>
-    </div>
-    <div class="card">
-      <div class="stat">45.9% vs. 34.3%</div>
-      <p>Share of reports filed by City staff instead of residents, North of Delmar vs. Central/South St. Louis.</p>
-    </div>
-  </div>
-  <p>
-    Together, these results suggest that reporting gaps follow economic and digital-access barriers, not just road conditions.
-    The 15 priority tracts listed in the full report below are where promoting reporting would most likely bring to light road damage the City currently can't see.
-    These are also the best places for the billboards described in the <a href="/advocacy">awareness campaign</a>.
-  </p>
-  <p><em>Caveat:</em> A low reporting rate can also mean a tract's pavement really is in better shape. The rankings are a way to target outreach, not proof of underreporting.</p>
+<Layout metadata={metadata}>
+  <HeroText tagline="Primary research" title="Data & Findings: Where St. Louis Underreports Potholes">
+    <Fragment slot="subtitle">
+      The City of St. Louis publishes every pothole report submitted to its Citizens' Service Bureau. This project
+      matched 75,242 of those reports (2008–2026) to U.S. Census tracts, then compared report counts with each tract's
+      road mileage and its American Community Survey demographics: income, poverty, vehicle access, and internet access.
+    </Fragment>
+  </HeroText>
 
-  <h2>Explore the Data</h2>
-  <p>
-    This map combines the City's pothole reports with U.S. Census data (road miles, household income, population, internet access, and more) for each census tract.
-    The written report on the <a href="/findings">Data &amp; Findings</a> page explains what the data shows.
-  </p>
-  <MapEmbed />
+  <!-- Stats Widget ****************** -->
 
-  <h2>Full Analytical Report</h2>
-  <div class="report">
-    <AnalysisReport />
-  </div>
-</BaseLayout>
+  <Stats
+    title="Key Conclusions"
+    stats={[
+      {
+        title: 'Median reports per road mile, lowest- vs. highest-income quarter of census tracts',
+        amount: '94 vs. 156',
+      },
+      {
+        title:
+          "Correlation between a tract's share of households without internet and its reporting rate — the strongest access barrier tested",
+        amount: 'ρ = −0.41',
+      },
+      {
+        title:
+          'Additional reports expected if every tract reported at the citywide rate; 42% of that gap is in just 15 high-priority tracts',
+        amount: '~11,500',
+      },
+      {
+        title: 'Share of reports filed by City staff instead of residents, North of Delmar vs. Central/South',
+        amount: '45.9% vs. 34.3%',
+      },
+    ]}
+  />
 
-<style>
-  .report :global(h1) { font-size: 1.5rem; }
-</style>
+  <!-- Interpretation + map -->
+
+  <section class="px-4 py-10 sm:px-6 mx-auto lg:px-8 lg:py-14 max-w-4xl">
+    <p class="text-lg text-default">
+      Together, these results suggest that reporting gaps follow economic and digital-access barriers, not just road
+      conditions. The 15 priority tracts listed in the full report below are where promoting reporting would most likely
+      bring to light road damage the City currently can't see. These are also the best places for the billboards
+      described in the <a class="text-primary dark:text-blue-400 hover:underline" href="/advocacy">awareness campaign</a
+      >.
+    </p>
+    <p class="mt-4 text-muted">
+      <em>Caveat:</em> A low reporting rate can also mean a tract's pavement really is in better shape. The rankings are a
+      way to target outreach, not proof of underreporting.
+    </p>
+  </section>
+
+  <section class="px-4 sm:px-6 mx-auto lg:px-8 max-w-6xl">
+    <h2 class="text-3xl font-bold font-heading tracking-tight text-heading mb-4">Explore the Data</h2>
+    <p class="text-muted mb-2">
+      This map combines the City's pothole reports with U.S. Census data (road miles, household income, population,
+      internet access, and more) for each census tract.
+    </p>
+    <MapEmbed />
+  </section>
+
+  <!-- Full analytical report -->
+
+  <section class="px-4 py-16 sm:px-6 mx-auto lg:px-8 lg:py-20 max-w-4xl">
+    <h2 class="text-3xl font-bold font-heading tracking-tight text-heading">Full Analytical Report</h2>
+    <div
+      class="mx-auto prose prose-lg max-w-4xl dark:prose-invert dark:prose-headings:text-slate-300 prose-headings:font-heading prose-headings:leading-tighter prose-headings:tracking-tighter prose-headings:font-bold prose-a:text-primary dark:prose-a:text-blue-400 prose-img:rounded-md prose-img:shadow-lg mt-8"
+    >
+      <AnalysisReport />
+    </div>
+  </section>
+</Layout>

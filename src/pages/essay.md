@@ -1,8 +1,7 @@
 ---
-layout: ../layouts/BaseLayout.astro
+layout: ../layouts/MarkdownLayout.astro
 title: Introductory Essay
 ---
-# Introductory Essay
 
 ## What the Research Shows
 

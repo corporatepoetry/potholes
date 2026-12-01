@@ -1,51 +1,108 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import Layout from '~/layouts/PageLayout.astro';
+
+import HeroText from '~/components/widgets/HeroText.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+
+const metadata = {
+  title: 'Municipal Action',
+  description:
+    'A petition and implementation plan asking the City of St. Louis to fund the pothole-reporting awareness campaign — a small investment with an outsized return.',
+};
 ---
-<BaseLayout title="Municipal Action">
-  <h1>Municipal Involvement: A Small Investment With an Outsized Return</h1>
-  <p>
-    City officials, like all government officials, respond to community pressure. In this case the City has already done most of the work:
-    the reporting system, the repair crews, and the public data are all in place. What's missing is getting the word out.
-    A relatively small budget for the <a href="/advocacy">awareness campaign</a> could make a big difference.
-  </p>
 
-  <h2>Implementation Plan &amp; Budget</h2>
-  <p>
-    The petition below asks the City to fund the campaign. It includes an exact plan for carrying it out and the budget needed.
-  </p>
-  <table>
-    <thead>
-      <tr><th>Item</th><th>Plan</th><th>Estimated cost</th></tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td>Billboards</td>
-        <td>Rent billboard space in the priority underreporting tracts identified in the <a href="/findings">data analysis</a>. Prices are easy to look up for specific areas.</td>
-        <td><span class="todo">TBD</span></td>
-      </tr>
-      <tr>
-        <td>Post-repair signage</td>
-        <td>Print disposable, upright cardboard signs for crews to leave at completed repairs. Easy to price per unit.</td>
-        <td><span class="todo">TBD</span></td>
-      </tr>
-      <tr>
-        <td>Social media campaign</td>
-        <td>Produce and promote a short video campaign on City social media channels.</td>
-        <td><span class="todo">TBD</span></td>
-      </tr>
-    </tbody>
-  </table>
-  <!-- TODO: fill in cost estimates for each line item. -->
+<Layout metadata={metadata}>
+  <HeroText tagline="Municipal Involvement" title="A Small Investment With an Outsized Return">
+    <Fragment slot="subtitle">
+      City officials, like all government officials, respond to community pressure. In this case the City has already
+      done most of the work: the reporting system, the repair crews, and the public data are all in place. What's
+      missing is getting the word out. A relatively small budget for the
+      <a class="text-primary dark:text-blue-400 underline" href="/advocacy">awareness campaign</a> could make a big difference.
+    </Fragment>
+  </HeroText>
 
-  <h2>Who to Contact</h2>
-  <p><span class="todo">TBD:</span> the City officials and offices this campaign should pressure to adopt and fund the plan.</p>
-  <!-- TODO (draft note): determine which city figures to pressure. -->
+  <!-- Implementation plan & budget -->
 
-  <h2>Sign the Petition</h2>
-  <p><span class="todo">Online petition link coming soon.</span></p>
-  <!-- TODO: add online petition link. -->
+  <section class="px-4 py-16 sm:px-6 mx-auto lg:px-8 lg:py-20 max-w-4xl">
+    <h2 class="text-3xl font-bold font-heading tracking-tight text-heading mb-4">Implementation Plan &amp; Budget</h2>
+    <p class="text-muted mb-6">
+      The petition below asks the City to fund the campaign. It includes an exact plan for carrying it out and the
+      budget needed.
+    </p>
+    <div class="prose prose-lg dark:prose-invert max-w-4xl">
+      <table>
+        <thead>
+          <tr>
+            <th>Item</th>
+            <th>Plan</th>
+            <th>Estimated cost</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Billboards</td>
+            <td>
+              Rent billboard space in the priority underreporting tracts identified in the
+              <a href="/findings">data analysis</a>. Prices are easy to look up for specific areas.
+            </td>
+            <td><mark class="bg-amber-200 dark:bg-amber-800 px-1 rounded">TBD</mark></td>
+          </tr>
+          <tr>
+            <td>Post-repair signage</td>
+            <td>
+              Print disposable, upright cardboard signs for crews to leave at completed repairs. Easy to price per unit.
+            </td>
+            <td><mark class="bg-amber-200 dark:bg-amber-800 px-1 rounded">TBD</mark></td>
+          </tr>
+          <tr>
+            <td>Social media campaign</td>
+            <td>Produce and promote a short video campaign on City social media channels.</td>
+            <td><mark class="bg-amber-200 dark:bg-amber-800 px-1 rounded">TBD</mark></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <!-- TODO: fill in cost estimates for each line item. -->
 
-  <div class="callout">
-    There is no magic cure for St. Louis's aging roads. But a modest amount of extra energy and money could greatly reduce the damage those roads do to the drivers who use them every day.
-  </div>
-</BaseLayout>
+    <h2 class="text-3xl font-bold font-heading tracking-tight text-heading mt-12 mb-4">Who to Contact</h2>
+    <p class="text-muted">
+      <mark class="bg-amber-200 dark:bg-amber-800 px-1 rounded">TBD:</mark> the City officials and offices this campaign should
+      pressure to adopt and fund the plan.
+    </p>
+    <!-- TODO (draft note): determine which city figures to pressure. -->
+
+    <h2 class="text-3xl font-bold font-heading tracking-tight text-heading mt-12 mb-4">Sign the Petition</h2>
+    <p class="text-muted">
+      <mark class="bg-amber-200 dark:bg-amber-800 px-1 rounded">Online petition link coming soon.</mark>
+    </p>
+    <!-- TODO: add online petition link. -->
+
+    <div
+      class="border-l-4 border-primary bg-blue-50 dark:bg-slate-800 dark:border-blue-400 px-5 py-4 rounded-r-lg mt-12"
+    >
+      There is no magic cure for St. Louis's aging roads. But a modest amount of extra energy and money could greatly
+      reduce the damage those roads do to the drivers who use them every day.
+    </div>
+  </section>
+
+  <!-- CallToAction Widget *********** -->
+
+  <CallToAction
+    actions={[
+      {
+        variant: 'primary',
+        text: 'See the Campaign',
+        href: '/advocacy',
+        icon: 'tabler:speakerphone',
+      },
+      { text: 'Review the data', href: '/findings', variant: 'secondary' },
+    ]}
+  >
+    <Fragment slot="title">The City has already done most of the work</Fragment>
+
+    <Fragment slot="subtitle">
+      The reporting system, the repair crews, and the public data are in place. What it needs is a push — and a modest
+      media budget.
+    </Fragment>
+  </CallToAction>
+</Layout>
