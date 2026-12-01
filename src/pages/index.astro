@@ -1,76 +1,102 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
 
-import Hero from '~/components/widgets/Hero.astro';
 import Stats from '~/components/widgets/Stats.astro';
 import Features from '~/components/widgets/Features.astro';
 import Features2 from '~/components/widgets/Features2.astro';
 import Content from '~/components/widgets/Content.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
 import Note from '~/components/widgets/Note.astro';
+import Image from '~/components/common/Image.astro';
+import Button from '~/components/ui/Button.astro';
+
+import heroImage from '~/assets/images/pothole-hero.png';
 
 const metadata = {
   title: 'St. Louis Has a Pothole Problem — and a Reporting Problem',
 };
 
 const reportHowTo =
-  'Report it to the Citizens\' Service Bureau: <a class="text-primary dark:text-blue-400 underline" href="https://www.stlouis-mo.gov/government/departments/public-safety/neighborhood-stabilization-office/citizens-service-bureau/csb-request-submit.cfm" target="_blank" rel="noopener">online form</a> or <a class="text-primary dark:text-blue-400 underline" href="tel:+13146224800">314-622-4800</a>';
+  'Report it to the Citizens\' Service Bureau: <a class="text-primary dark:text-blue-400 underline" href="https://www.stlouis-mo.gov/government/departments/street/street-division/potholes/report-a-pothole.cfm" target="_blank" rel="noopener">online form</a> or <a class="text-primary dark:text-blue-400 underline" href="tel:+13146224800">314-622-4800</a>';
 ---
 
 <Layout metadata={metadata}>
-  <!-- Hero Widget ******************* -->
+  <!-- Hero: background image behind the headline -->
 
-  <Hero
-    tagline="St. Louis City · CSB records 2008–2026"
-    actions={[
-      {
-        variant: 'primary',
-        text: 'Report a Pothole',
-        href: 'https://www.stlouis-mo.gov/government/departments/public-safety/neighborhood-stabilization-office/citizens-service-bureau/csb-request-submit.cfm',
-        target: '_blank',
-        icon: 'tabler:external-link',
-      },
-      { text: 'See the data', href: '/findings' },
-    ]}
-  >
-    <Fragment slot="title">
-      St. Louis Has a Pothole Problem.<br />
-      It Also Has a <span class="text-accent dark:text-white">Reporting Problem</span>.
-    </Fragment>
-
-    <Fragment slot="subtitle">
-      Anyone who drives in the City of St. Louis knows the cost of crumbling streets: blown tires, bent rims, and
-      suspension repairs. The City already has a solid system for reporting and repairing potholes — but not enough
-      residents know about it or use it, and the neighborhoods with the worst roads report the least.
-    </Fragment>
-  </Hero>
+  <section class="relative md:-mt-[76px] not-prose">
+    <div class="absolute inset-0 overflow-hidden" aria-hidden="true">
+      <Image
+        src={heroImage}
+        alt=""
+        class="h-full w-full object-cover object-center"
+        widths={[400, 768, 1024, 2040]}
+        sizes="100vw"
+        loading="eager"
+        fetchpriority="high"
+        format="webp"
+      />
+      <div class="absolute inset-0 bg-black/60"></div>
+    </div>
+    <div class="relative max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="text-center pt-24 pb-16 md:pt-40 md:pb-24">
+        <p
+          class="text-base text-blue-200 font-bold tracking-wide uppercase intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade"
+        >
+          St. Louis City · CSB records 2008–2026
+        </p>
+        <h1
+          class="text-5xl md:text-6xl font-bold leading-tighter tracking-tighter mb-4 font-heading text-white intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade"
+        >
+          St. Louis Has a Pothole Problem.<br />
+          It Also Has a <span class="text-blue-300">Reporting Problem</span>.
+        </h1>
+        <p
+          class="text-xl text-slate-200 mb-6 max-w-3xl mx-auto intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade"
+        >
+          Anyone who drives in the City of St. Louis knows the cost of crumbling streets: blown tires, bent rims, and
+          suspension repairs. The City already has a solid system for reporting and repairing potholes — but not enough
+          residents know about it or use it, and the neighborhoods with the worst roads report the least.
+        </p>
+        <div
+          class="max-w-xs sm:max-w-md m-auto flex flex-nowrap flex-col sm:flex-row sm:justify-center gap-4 intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade"
+        >
+          <Button
+            variant="primary"
+            text="Report a Pothole"
+            href="https://www.stlouis-mo.gov/government/departments/street/street-division/potholes/report-a-pothole.cfm"
+            target="_blank"
+            icon="tabler:external-link"
+            class="w-full"
+          />
+          <Button
+            text="See the data"
+            href="/findings"
+            class="w-full text-white border-white hover:bg-white/10 hover:border-white dark:text-white dark:border-white"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- Note Widget ******************* -->
 
   <Note title="See a pothole?" description={reportHowTo} />
 
-  <!-- Features Widget *************** -->
+  <!-- Facebook reel embed -->
 
-  <Features
-    id="scope"
-    tagline="Scope of the Problem"
-    title="75,242 pothole reports — and counting"
-    subtitle="Potholes and pavement deterioration across the city's streets and alleys produced 75,242 reports to the City's Citizens' Service Bureau (CSB) between 2008 and 2026. Two factors may have made conditions worse in recent years:"
-    items={[
-      {
-        title: 'COVID-19 restrictions',
-        description:
-          "Social distancing for city employees and related limits reduced the City's capacity to treat road issues.",
-        icon: 'tabler:virus',
-      },
-      {
-        title: 'Winter storm response',
-        description:
-          'Budget limits, and possibly poor management, slowed snow and ice clearing and let storms do more damage to streets.',
-        icon: 'tabler:snowflake',
-      },
-    ]}
-  />
+  <section class="px-4 py-8 sm:px-6 mx-auto lg:px-8 max-w-4xl">
+    <div class="text-center">
+      <iframe
+        src="https://www.facebook.com/plugins/video.php?height=476&href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1314382107481055%2F&show_text=false&width=267&t=0"
+        width="512"
+        height="913"
+        class="border-0 overflow-hidden max-w-full mx-auto"
+        scrolling="no"
+        allowfullscreen={true}
+        allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+        title="Pothole awareness video"></iframe>
+    </div>
+  </section>
 
   <!-- Stats Widget ****************** -->
 
@@ -109,9 +135,8 @@ const reportHowTo =
   <!-- Features2 Widget: what the city already does -->
 
   <Features2
-    title="The City's Existing Services Are Pretty Good"
+    title="The City's Existing Services Work"
     subtitle="The infrastructure for fixing potholes already exists. The gap is elsewhere."
-    tagline="What works"
     columns={3}
     items={[
       {
@@ -148,6 +173,7 @@ const reportHowTo =
 
   <Content
     isReversed
+    columns={2}
     tagline="The Real Gap"
     title="Awareness and Reporting"
     subtitle="The City can only fix potholes it knows about. Disadvantaged communities report problems less often, even though they need road repairs more."
@@ -175,43 +201,19 @@ const reportHowTo =
     </Fragment>
   </Content>
 
-  <!-- Facebook reel embed -->
-
-  <section class="px-4 py-8 sm:px-6 mx-auto lg:px-8 max-w-4xl">
-    <div class="text-center">
-      <iframe
-        src="https://www.facebook.com/plugins/video.php?height=476&href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1314382107481055%2F&show_text=false&width=267&t=0"
-        width="512"
-        height="913"
-        class="border-0 overflow-hidden max-w-full mx-auto"
-        scrolling="no"
-        allowfullscreen={true}
-        allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-        title="Pothole awareness video"></iframe>
-    </div>
-  </section>
-
   <!-- Features2 Widget: what can be done -->
 
   <Features2
     title="What Can Be Done"
-    subtitle="The fix isn't a new reporting system — it's getting more residents to use the one the City already runs."
-    tagline="Two proposals"
-    columns={2}
+    subtitle="The fix isn't a new reporting system — it's getting more residents to use the one the City already runs. A proposal and petition ask the City to fund targeted outreach: billboards and post-repair signage in the neighborhoods that report the least. The cost is modest, and the potential benefit for every St. Louis driver is large."
+    tagline="Municipal Involvement"
     items={[
       {
-        title: 'Awareness Through Media',
+        title: 'A Proposal to City Leadership',
         description:
-          'Billboards, post-repair signage, and a social media campaign that tell residents — especially in low-reporting neighborhoods — how easy it is to report a pothole.',
-        icon: 'tabler:speakerphone',
-        callToAction: { text: 'See the campaign', href: '/advocacy', variant: 'link' },
-      },
-      {
-        title: 'Municipal Involvement',
-        description:
-          'A proposal and petition asking the City to fund the campaign. The cost is modest, and the potential benefit for every St. Louis driver is large.',
+          'Targeted corridor billboards, post-repair curb signage, and specific asks for the Street Division, CSB, Board of Aldermen, Board of Estimate and Apportionment, and the Neighborhood Stabilization Office.',
         icon: 'tabler:building-bank',
-        callToAction: { text: 'See the plan', href: '/municipal-action', variant: 'link' },
+        callToAction: { text: 'Read the proposal', href: '/municipal-action', variant: 'link' },
       },
     ]}
   />
@@ -223,7 +225,7 @@ const reportHowTo =
       {
         variant: 'primary',
         text: 'Report a Pothole Now',
-        href: 'https://www.stlouis-mo.gov/government/departments/public-safety/neighborhood-stabilization-office/citizens-service-bureau/csb-request-submit.cfm',
+        href: 'https://www.stlouis-mo.gov/government/departments/street/street-division/potholes/report-a-pothole.cfm',
         target: '_blank',
         icon: 'tabler:external-link',
       },

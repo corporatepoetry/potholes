@@ -32,7 +32,7 @@ I was surprised to learn how well-developed St. Louis' resources for combating t
 
 As my initial research on the issue suggested that the city facilities for addressing pavement deterioration—at least insofar as it becomes as problematic/destructive as an actual pothole—are sufficient, this then became a matter of giving the city the resources it needs to utilize the resources already in place. Studies indicate—in line with the intuitive, anecdotal evidence one derives from their own driving experience—that the most disadvantaged communities/neighborhoods are most likely to have the worst road conditions.
 
-City (and, really, all government officials) respond to community pressure. In this instance, they've already done most of the work, they just need to spread the word, and it would only take a relative-miniscule budgetary allowance to potentially achieve great results.
+City (and, really, all government officials) respond to community pressure. In this instance, they've already done most of the work, they just need to spread the word, and it would only take a relatively miniscule budgetary allowance to potentially achieve transformative results.
 
 ## What I Hope This Project Accomplishes
 

@@ -11,10 +11,6 @@ export const headerData = {
       href: getPermalink('/findings'),
     },
     {
-      text: 'Awareness Campaign',
-      href: getPermalink('/advocacy'),
-    },
-    {
       text: 'Municipal Action',
       href: getPermalink('/municipal-action'),
     },
@@ -35,7 +31,7 @@ export const headerData = {
   actions: [
     {
       text: 'Report a Pothole',
-      href: 'https://www.stlouis-mo.gov/government/departments/public-safety/neighborhood-stabilization-office/citizens-service-bureau/csb-request-submit.cfm',
+      href: 'https://www.stlouis-mo.gov/government/departments/street/street-division/potholes/report-a-pothole.cfm',
       target: '_blank',
     },
   ],
@@ -48,7 +44,6 @@ export const footerData = {
       links: [
         { text: 'The Problem', href: getPermalink('/') },
         { text: 'Data & Findings', href: getPermalink('/findings') },
-        { text: 'Awareness Campaign', href: getPermalink('/advocacy') },
         { text: 'Municipal Action', href: getPermalink('/municipal-action') },
       ],
     },
@@ -64,7 +59,7 @@ export const footerData = {
       links: [
         {
           text: 'CSB service request form',
-          href: 'https://www.stlouis-mo.gov/government/departments/public-safety/neighborhood-stabilization-office/citizens-service-bureau/csb-request-submit.cfm',
+          href: 'https://www.stlouis-mo.gov/government/departments/street/street-division/potholes/report-a-pothole.cfm',
         },
         {
           text: 'Report by phone: 314-622-4800',
