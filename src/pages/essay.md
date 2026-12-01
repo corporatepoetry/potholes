@@ -19,7 +19,7 @@ My own primary research, an analysis of the City of St. Louis' pothole reports j
 
 ## How I Came to This Idea
 
-I came to this idea simply from my experience driving in St. Louis. I've lived here for just over 3 years now, and in that time I've learned to expect a tire replacement (and occasional rim correction) roughly every 3 or 4 months. Discussion with other locals has demonstrated by experience to be far from atypical; this is a well-known problem here.
+I came to this idea simply from my experience driving in St. Louis. I've lived here for just over 3 years now, and in that time I've learned to expect a tire replacement (and occasional rim correction) roughly every 3 or 4 months. Discussion with other locals has demonstrated my experience to be far from atypical; this is a well-known problem here.
 
 ## What Inspires My Advocacy
 
