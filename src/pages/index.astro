@@ -9,6 +9,7 @@ import CallToAction from '~/components/widgets/CallToAction.astro';
 import Note from '~/components/widgets/Note.astro';
 import Image from '~/components/common/Image.astro';
 import Button from '~/components/ui/Button.astro';
+import stats from '~/data/findings_stats.json';
 
 import heroImage from '~/assets/images/pothole-hero.png';
 
@@ -107,15 +108,17 @@ const reportHowTo =
     stats={[
       {
         title:
-          'Pothole damage cost U.S. consumers and insurers over five years; 50% of car owners reported vehicle damage',
+          'Pothole damage cost U.S. consumers and insurers over five years (2009–2014); 50% of car owners reported vehicle damage',
         amount: '$27B+',
       },
       {
-        title: 'Increase in fuel use caused by rougher roads, plus faster tire wear and higher suspension repair costs',
+        title:
+          'Increase in passenger-car fuel use for each 1 m/km rise in road roughness (IRI), plus faster tire wear and higher repair costs',
         amount: '~2%',
       },
       {
-        title: 'EJ and disadvantaged neighborhoods are twice as likely to be near poor-condition roads (21% vs. 10%)',
+        title:
+          'In Massachusetts, environmental-justice (EJ) communities are twice as likely to live near poor-condition roads (21% vs. 10%)',
         amount: '2×',
       },
     ]}
@@ -177,24 +180,25 @@ const reportHowTo =
     columns={2}
     tagline="The Real Gap"
     title="Awareness and Reporting"
-    subtitle="The City can only fix potholes it knows about. Disadvantaged communities report problems less often, even though they need road repairs more."
+    subtitle="The City can only fix potholes it knows about. Lower-income, less-connected St. Louis tracts report problems less often — and research elsewhere finds such neighborhoods often need road repairs more."
     items={[
       {
-        title: 'Less internet access means fewer reports',
-        description:
-          'In St. Louis, the share of households without internet is the strongest predictor of a low reporting rate among the variables tested.',
+        title: 'Less-connected tracts report less',
+        description: `In St. Louis, tracts with more households lacking internet file fewer reports per road mile (ρ = ${stats.no_internet_rho.toFixed(2).replace('-', '−')}). That link overlaps heavily with income, so internet access alone can't be singled out as the cause.`,
         icon: 'tabler:wifi-off',
       },
       {
-        title: 'Less phone access means fewer reports',
-        description: 'Phone calls have historically made up most citizen reports in less affluent neighborhoods.',
-        icon: 'tabler:phone-off',
+        title: 'Lower-income tracts lean on the phone',
+        description: `In the lowest-income quarter of tracts, ${stats.phone_pct_q1}% of resident reports arrive by phone, vs. ${stats.phone_pct_q4}% in the highest-income quarter — so outreach has to promote the CSB phone line, not just the website.`,
+        icon: 'tabler:phone',
       },
     ]}
   >
     <Fragment slot="content">
-      The lowest-income quarter of St. Louis census tracts files a median of
-      <strong>94 reports per road mile</strong>. The highest-income quarter files <strong>156</strong>.
+      Census tracts in the lowest-income quarter of St. Louis log a median of
+      <strong>{Math.round(stats.q1_median_rate)} reports per road mile</strong>. Tracts in the highest-income quarter
+      log
+      <strong>{Math.round(stats.q4_median_rate)}</strong>.
     </Fragment>
 
     <Fragment slot="bg">
@@ -208,6 +212,8 @@ const reportHowTo =
     title="What Can Be Done"
     subtitle="The fix isn't a new reporting system — it's getting more residents to use the one the City already runs. A proposal and petition ask the City to fund targeted outreach: billboards and post-repair signage in the neighborhoods that report the least. The cost is modest, and the potential benefit for every St. Louis driver is large."
     tagline="Municipal Involvement"
+    columns={1}
+    classes={{ items: 'max-w-xl mx-auto w-full' }}
     items={[
       {
         title: 'A Proposal to City Leadership',

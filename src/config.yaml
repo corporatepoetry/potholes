@@ -9,7 +9,7 @@ metadata:
   title:
     default: Report STL Potholes
     template: '%s — Report STL Potholes'
-  description: 'St. Louis has a pothole problem — and a reporting problem. Analysis of 75,242 CSB pothole reports (2008–2026) and a proposal for a City-funded awareness campaign.'
+  description: 'St. Louis has a pothole problem — and a reporting problem. Analysis of 71,844 CSB pothole reports (2008–2026) and a proposal for a City-funded awareness campaign.'
   robots:
     index: true
     follow: true

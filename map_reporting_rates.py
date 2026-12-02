@@ -63,7 +63,10 @@ reports = pd.read_sql(
                             ('NSO', 'INTERNAL', 'DEPT_REF',
                              'INDETERMINATE', 'OTHER')
                        THEN 1 ELSE 0 END) AS public_reports
-       FROM potholes WHERE tract_geoid IS NOT NULL GROUP BY tract_geoid""",
+       FROM potholes
+       -- cancelled requests are not articulated demand; keep them out of rates
+       WHERE tract_geoid IS NOT NULL AND DATECANCELLED IS NULL
+       GROUP BY tract_geoid""",
     conn,
 )
 acs = pd.read_sql(
@@ -72,6 +75,10 @@ acs = pd.read_sql(
     "hh_internet_universe, no_internet_hh FROM stl_acs_demographics",
     conn,
 )
+year_min, year_max = conn.execute(
+    "SELECT MIN(strftime('%Y', DATETIMEINIT)), "
+    "       MAX(strftime('%Y', DATETIMEINIT)) FROM potholes"
+).fetchone()
 conn.close()
 # ACS sentinel -666666666 = suppressed estimate; all pulled cols are
 # counts/dollars so negatives are safe to NULL (3 tracts lack income data)
@@ -94,12 +101,19 @@ gdf["staff_reports"] = gdf["staff_reports"].fillna(0)
 gdf["public_reports"] = gdf["public_reports"].fillna(0)
 gdf["road_miles"] = gdf["road_miles"].fillna(0)
 gdf["reports_per_road_mile"] = gdf["total_reports"] / gdf["road_miles"].replace(0, pd.NA)
+# Resident-channel demand rate: staff-initiated canvassing (NSO/INTERNAL/
+# DEPT_REF) is excluded so it can't mask low resident reporting — this is the
+# articulated-demand rate the underreporting metric is meant to capture
+gdf["public_reports_per_road_mile"] = (
+    gdf["public_reports"] / gdf["road_miles"].replace(0, pd.NA)
+)
 gdf["reports_per_1k_residents"] = gdf["total_reports"] / gdf["total_pop"] * 1000
 gdf["pct_below_poverty"] = 100 * gdf["below_poverty"] / gdf["poverty_universe"]
 gdf["pct_zero_vehicle_hh"] = 100 * gdf["zero_vehicle_hh"] / gdf["hh_vehicles_universe"]
 gdf["pct_no_internet_hh"] = 100 * gdf["no_internet_hh"] / gdf["hh_internet_universe"]
-# 1.0 = fewest reports per road mile relative to all tracts -> suspected underreporting
-gdf["underreporting_risk"] = 1 - gdf["reports_per_road_mile"].rank(pct=True)
+# 1.0 = fewest resident-channel reports per road mile relative to all tracts
+# -> suspected underreporting (total volume incl. staff canvassing would hide it)
+gdf["underreporting_risk"] = 1 - gdf["public_reports_per_road_mile"].rank(pct=True)
 
 # Class-specific exposure-normalized rates (holds street composition constant).
 gdf["resid_rpts_per_resid_mile"] = pd.to_numeric(
@@ -133,6 +147,7 @@ gdf.loc[
 
 METRIC_COLS = [
     "total_reports", "road_miles", "reports_per_road_mile",
+    "public_reports_per_road_mile",
     "reports_per_1k_residents", "median_hh_income", "pct_below_poverty",
     "pct_zero_vehicle_hh", "pct_no_internet_hh", "underreporting_risk",
     "resid_reports", "resid_road_miles", "resid_rpts_per_resid_mile",
@@ -149,6 +164,7 @@ for c in ["tract_name", "NAME"] + METRIC_COLS:
 TOOLTIP_FIELDS = ["NAME", "tract_name"] + METRIC_COLS
 TOOLTIP_ALIASES = [
     "Tract", "Name", "Reports", "Road miles", "Reports/road mile",
+    "Resident rpts/road mile",
     "Reports/1k residents", "Median HH income ($)", "% below poverty",
     "% zero-vehicle HH", "% no-internet HH", "Underreporting risk (0-1)",
     "Residential reports", "Residential road miles",
@@ -170,11 +186,19 @@ m.fit_bounds([[miny, minx], [maxy, maxx]])
 LAYERS = [
     ("reports_per_road_mile", "Reports per road mile", "PuRd_09",
      "Reports per mile of street — LOW values flag candidate underreporting"),
+    ("public_reports_per_road_mile", "Resident reports per road mile",
+     "BuGn_09",
+     "Resident-initiated reports per mile of street (staff channels "
+     "excluded) — the articulated-demand rate behind the underreporting "
+     "risk layer"),
     ("reports_per_1k_residents", "Reports per 1k residents", "Blues_09",
      "Engagement-style rate normalized by population"),
-    ("total_reports", "Total reports (2008-2026)", "YlOrRd_09", "Raw 311 report counts"),
+    ("total_reports", f"Total reports ({year_min}-{year_max})", "YlOrRd_09",
+     "Raw 311 report counts"),
     ("underreporting_risk", "Underreporting risk", "Reds_09",
-     "1 - percentile of reports/road mile (high = fewest reports given street network)"),
+     "1 - percentile of resident-channel reports/road mile — staff "
+     "canvassing excluded so it can't mask low resident demand (high = "
+     "fewest resident reports given street network)"),
     ("resid_underreporting_risk", "Underreporting risk (residential)",
      "OrRd_09",
      "1 - percentile of residential rpts/resid. road mile (high = fewest "

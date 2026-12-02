@@ -6,19 +6,24 @@ import Stats from '~/components/widgets/Stats.astro';
 import MapEmbed from '~/components/MapEmbed.astro';
 
 import { Content as AnalysisReport } from '../../analysis_report.md';
+import stats from '~/data/findings_stats.json';
+
+const fmt = (n: number) => n.toLocaleString('en-US');
+const signed = (n: number) => n.toFixed(2).replace('-', '−');
 
 const metadata = {
   title: 'Data & Findings',
-  description:
-    'Where St. Louis underreports potholes: 75,242 CSB reports (2008–2026) joined with U.S. Census tract data on income, poverty, vehicle access, and internet access.',
+  description: `Where St. Louis likely underreports potholes: ${fmt(stats.total_reports)} CSB reports (${stats.year_min}–${stats.year_max}) joined with U.S. Census tract data on income, poverty, vehicle access, and internet access.`,
 };
 ---
 
 <Layout metadata={metadata}>
-  <HeroText tagline="Primary research" title="Data & Findings: Where St. Louis Underreports Potholes">
+  <HeroText title="Data & Findings: Where St. Louis Likely Underreports Potholes">
     <Fragment slot="subtitle">
       The City of St. Louis publishes every pothole report submitted to its Citizens' Service Bureau. This project
-      matched 75,242 of those reports (2008–2026) to U.S. Census tracts, then compared report counts with each tract's
+      matched {fmt(stats.tract_matched_reports)} of {fmt(stats.total_reports)} unique reports ({stats.year_min}–{
+        stats.year_max
+      }; full coverage from {stats.coverage_start}) to U.S. Census tracts, then compared report counts with each tract's
       road mileage and its American Community Survey demographics: income, poverty, vehicle access, and internet access.
     </Fragment>
   </HeroText>
@@ -30,21 +35,20 @@ const metadata = {
     stats={[
       {
         title: 'Median reports per road mile, lowest- vs. highest-income quarter of census tracts',
-        amount: '94 vs. 156',
+        amount: `${Math.round(stats.q1_median_rate)} vs. ${Math.round(stats.q4_median_rate)}`,
       },
       {
         title:
-          "Correlation between a tract's share of households without internet and its reporting rate — the strongest access barrier tested",
-        amount: 'ρ = −0.41',
+          "Correlation between a tract's share of households without internet and its reporting rate — a tract-level link that overlaps heavily with income",
+        amount: `ρ = ${signed(stats.no_internet_rho)}`,
       },
       {
-        title:
-          'Additional reports expected if every tract reported at the citywide rate; 42% of that gap is in just 15 high-priority tracts',
-        amount: '~11,500',
+        title: `Additional resident reports expected over ~${Math.round(stats.coverage_years)} years if every tract's residents reported at the citywide rate; ${stats.resident_gap_top15_pct}% of that gap is in the 15 highest-priority tracts`,
+        amount: `~${fmt(Math.round(stats.resident_gap / 100) * 100)}`,
       },
       {
-        title: 'Share of reports filed by City staff instead of residents, North of Delmar vs. Central/South',
-        amount: '45.9% vs. 34.3%',
+        title: 'Share of reports filed by City NSO staff instead of residents, North of Delmar vs. Central/South',
+        amount: `${stats.nso_pct_north}% vs. ${stats.nso_pct_south}%`,
       },
     ]}
   />
@@ -53,17 +57,18 @@ const metadata = {
 
   <section class="px-4 py-10 sm:px-6 mx-auto lg:px-8 lg:py-14 max-w-4xl">
     <p class="text-lg text-default">
-      Together, these results suggest that reporting gaps follow economic and digital-access barriers, not just road
-      conditions. The 15 priority tracts listed in the full report below are where promoting reporting would most likely
-      bring to light road damage the City currently can't see. These are also the best places for the billboards
-      described in the <a
+      Together, these results show that reporting is lowest in tracts with economic and digital-access barriers. This
+      analysis has no pavement-condition data, so it can't rule out differences in road condition. The 15 priority
+      tracts listed in the full report below are where promoting reporting would most likely bring to light road damage
+      the City currently can't see. These are also the best places for the billboards described in the <a
         class="text-primary dark:text-blue-400 hover:underline"
         href="/municipal-action">municipal outreach proposal</a
       >.
     </p>
     <p class="mt-4 text-muted">
-      <em>Caveat:</em> A low reporting rate can also mean a tract's pavement really is in better shape. The rankings are a
-      way to target outreach, not proof of underreporting.
+      <em>Caveat:</em> A low reporting rate can also mean a tract's pavement really is in better shape. Research in Houston
+      (Cook et al., 2024) found lower-income tracts there had more potholes despite fewer reports, but St. Louis lacks the
+      condition data to confirm this locally. The rankings are a way to target outreach, not proof of underreporting.
     </p>
   </section>
 

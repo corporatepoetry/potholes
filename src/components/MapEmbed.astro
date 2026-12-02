@@ -1,4 +1,6 @@
 ---
+import stats from '~/data/findings_stats.json';
+
 interface Props {
   src?: string;
   title?: string;
@@ -8,7 +10,7 @@ interface Props {
 const {
   src = '/maps/stl_reporting_rates_map.html',
   title = 'St. Louis Pothole Reporting Rates by Census Tract',
-  caption = '75,242 city pothole reports (2008–2026) joined with U.S. Census tract data. Use the layer switcher to compare reporting rates, underreporting risk, internet access, and median income.',
+  caption = `${stats.total_reports.toLocaleString('en-US')} city pothole reports (${stats.year_min}–${stats.year_max}) joined with U.S. Census tract data. Use the layer switcher to compare reporting rates, underreporting risk, internet access, and median income.`,
 } = Astro.props;
 ---
 
