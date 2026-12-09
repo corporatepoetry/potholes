@@ -22,10 +22,6 @@ export const headerData = {
           href: getPermalink('/essay'),
         },
         {
-          text: 'Reflection',
-          href: getPermalink('/reflection#reflection'),
-        },
-        {
           text: 'Tooling and Methods Used',
           href: getPermalink('/reflection#notes-on-the-tooling-and-methods-used'),
         },
@@ -36,6 +32,10 @@ export const headerData = {
         {
           text: 'Works Cited',
           href: getPermalink('/reflection#works-cited'),
+        },
+        {
+          text: 'Reflection',
+          href: getPermalink('/reflection#reflection'),
         },
       ],
     },

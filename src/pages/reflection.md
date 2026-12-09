@@ -2,29 +2,7 @@
 layout: ../layouts/MarkdownLayout.astro
 ---
 
-# Reflection
-
-This was an interesting—and sometimes frustrating—project for me, as it involved a wild mix of elements with which I have varying degrees of comfort, and for which I feel time limitations necessarily meant some sacrifices in the quality of the final product.
-
-As a sometimes-developer (I work in IT), I'm continually surprised by the pace of development in certain areas. For content delivery, I decided to experiment with a web technology I've never used before and settled upon Astro. I feel this was a good choice, as it paired quite well with LLM-based tooling for essentially automating many of the technical aspects, allowing me to focus on the "English class" elements. Additionally, it was easily deployed from my "LAN server" (which I use for home automation, CCTV, password management, and various other functions—everyone should have one!), and it is being served from that platform through my "personal" domain ("interzone.lol").
-
-I'm pleased with the overall look of the site, and I think I did pretty well with the primary research, and resulting interactive map, particularly given the time constraints.
-
-Were I to attempt to progress this beyond a classroom project, I really think it could take on legs by virtue of exploiting another facility available to us in the 21st century: open/crowdsourcing. To advance this into actual results, open-sourcing the project could provide the following advantages:
-
-- **Refinement of the statistical analysis.** While I'm proud of the results I've been able to produce here, I'm no expert, and there may be (and likely are) deficiencies in my analysis, both in terms of correctness and completeness. The involvement of actual experts could elevate this from a "rush" student project by reinforcing and improving the analysis and providing more actionable insights for municipal authorities.
-- **Additional involvement.** The project itself could become a hub for engagement and discussion, turning this into a true community exercise, which it necessarily must be to produce meaningful results.
-- **Expansion of the project.** I haven't actually designed the signage, nor have I produced the suggested social media campaign or any of its elements. Open source is a fantastic mechanism for converting a kernel of an idea into massive, tangible results (I'm typing this, like all of my work—and play, for that matter!—on Linux, a truly revolutionary, world-changing piece of open-source software).
-
-In a scenario where I had more time, I would thus open-source this project and address an entire alternative media space in the process. I'm honestly tempted to do so: on a personal digression, I experienced another flat tire going to the grocery store last night, and my wife and I found ourselves having to engage in the familiar—always inconvenient and uncomfortable—exercise of jacking up my car, removing the wheel, and retrieving and installing my well-used "donut" from the trunk. While I can't directly attribute this to a pothole, I don't doubt that the state of St. Louis's roads contributed to this occurrence; I've never had to replace tires at such a pace (the wide availability of used tire stores in the city speaks to the extent to which this is a shared problem).
-
-Additionally, I would refine my approach a little, in that I would address the general public more thoroughly, and use the results to address municipal authorities in a less-abstruse/statistical manner (while there are certainly some very intelligent / statistically-inclined figures in any large municipal government, trotting out p-values, etc. isn't necessarily the most effective approach for speaking to them at-large).
-
-Finally, I would also include St. Louis County and its services. In the interest of time and to maintain focus, I only incorporated St. Louis City services, but there can frequently be confusion as to where the city limits end and the county begins, and these use different means of contact, involve different statistics (though, doubtless, many areas within the county are also underserved and could use the same treatment), involve different governance, and employing a mechanism whereby the same site could be used to determine a user's location (of course with the user's permission) and route them automatically to the proper point of content would greatly increase the site's utility.
-
----
-
-# Notes on the Tooling and Methods Used
+# Tooling and Methods Used
 
 The implementation of this project involved considerable use of third-party resources:
 
@@ -63,10 +41,32 @@ Further, detailed explication on the prompts used can be provided upon request. 
 - <a id="cite-chatti-zaabar"></a>Chatti, K., & Zaabar, I. (2012). _Estimating the effects of pavement condition on vehicle operating costs_ (NCHRP Report 720). Transportation Research Board. https://doi.org/10.17226/22808
 - <a id="cite-cook"></a>Cook, S. J., Zuhlke, S., & Saywitz, R. (2024). Potholes, 311 reports, and a theory of heterogeneous resident demand for city services. _Policy Studies Journal, 52_(3), 647–669. https://doi.org/10.1111/psj.12540
 - <a id="cite-graeff"></a>Graeff, E. (2018). _Evaluating civic technology design for citizen empowerment_ [Doctoral dissertation, Massachusetts Institute of Technology]. DSpace@MIT. https://hdl.handle.net/1721.1/119609
-- <a id="cite-kontokosta"></a>Kontokosta, C., Hong, B., & Korsberg, K. (2017). Equity in 311 reporting: Understanding _socio-spatial differentials in the propensity to complain_. arXiv. https://doi.org/10.48550/arXiv.1710.02452
+- <a id="cite-kontokosta"></a>Kontokosta, C., Hong, B., & Korsberg, K. (2017). _Equity in 311 reporting: Understanding socio-spatial differentials in the propensity to complain_. arXiv. https://doi.org/10.48550/arXiv.1710.02452
 - <a id="cite-offenhuber"></a>Offenhuber, D. (2014). Infrastructure legibility: A comparative analysis of Open311-based citizen feedback systems. _Cambridge Journal of Regions, Economy and Society, 8_(1), 93–112. https://doi.org/10.1093/cjres/rsu001
 - <a id="cite-okte"></a>Okte, E., Boakye, J., & Behrend, M. (2024). A quantitative methodology for measuring the social sustainability of pavement deterioration. _Scientific Reports, 14_, 2112. https://doi.org/10.1038/s41598-024-52655-7
 - <a id="cite-insurance-advocate"></a>Potholes cost industry deeply. (2015, March 31). _Insurance Advocate_, 16–17.
 - <a id="cite-waymo"></a>Waymo robotaxis have a side hustle: Reporting potholes. (2026, April 27). _Automotive News, 101_(7244), 26.
 
 </div>
+
+---
+
+# Reflection
+
+This was an interesting—and sometimes frustrating—project for me, as it involved a wild mix of elements with which I have varying degrees of comfort, and for which I feel time limitations necessarily meant some sacrifices in the quality of the final product.
+
+As a sometimes-developer (I work in IT), I'm continually surprised by the pace of development in certain areas. For content delivery, I decided to experiment with a web technology I've never used before and settled upon Astro. I feel this was a good choice, as it paired quite well with LLM-based tooling for essentially automating many of the technical aspects, allowing me to focus on the "English class" elements. Additionally, it was easily deployed from my "LAN server" (which I use for home automation, CCTV, password management, and various other functions—everyone should have one!), and it is being served from that platform through my "personal" domain ("interzone.lol").
+
+I'm pleased with the overall look of the site, and I think I did pretty well with the primary research, and resulting interactive map, particularly given the time constraints.
+
+Were I to attempt to progress this beyond a classroom project, I really think it could take on legs by virtue of exploiting another facility available to us in the 21st century: open/crowdsourcing. To advance this into actual results, open-sourcing the project could provide the following advantages:
+
+- **Refinement of the statistical analysis.** While I'm proud of the results I've been able to produce here, I'm no expert, and there may be (and likely are) deficiencies in my analysis, both in terms of correctness and completeness. The involvement of actual experts could elevate this from a "rush" student project by reinforcing and improving the analysis and providing more actionable insights for municipal authorities.
+- **Additional involvement.** The project itself could become a hub for engagement and discussion, turning this into a true community exercise, which it necessarily must be to produce meaningful results.
+- **Expansion of the project.** I haven't actually designed the signage, nor have I produced the suggested social media campaign or any of its elements. Open source is a fantastic mechanism for converting a kernel of an idea into massive, tangible results (I'm typing this, like all of my work—and play, for that matter!—on Linux, a truly revolutionary, world-changing piece of open-source software).
+
+In a scenario where I had more time, I would thus open-source this project and address an entire alternative media space in the process. I'm honestly tempted to do so: on a personal digression, I experienced another flat tire going to the grocery store last night, and my wife and I found ourselves having to engage in the familiar—always inconvenient and uncomfortable—exercise of jacking up my car, removing the wheel, and retrieving and installing my well-used "donut" from the trunk. While I can't directly attribute this to a pothole, I don't doubt that the state of St. Louis's roads contributed to this occurrence; I've never had to replace tires at such a pace (the wide availability of used tire stores in the city speaks to the extent to which this is a shared problem).
+
+Additionally, I would refine my approach a little, in that I would address the general public more thoroughly, and use the results to address municipal authorities in a less-abstruse/statistical manner (while there are certainly some very intelligent / statistically-inclined figures in any large municipal government, trotting out p-values, etc. isn't necessarily the most effective approach for speaking to them at-large).
+
+Finally, I would also include St. Louis County and its services. In the interest of time and to maintain focus, I only incorporated St. Louis City services, but there can frequently be confusion as to where the city limits end and the county begins, and these use different means of contact, involve different statistics (though, doubtless, many areas within the county are also underserved and could use the same treatment), involve different governance, and employing a mechanism whereby the same site could be used to determine a user's location (of course with the user's permission) and route them automatically to the proper point of content would greatly increase the site's utility.

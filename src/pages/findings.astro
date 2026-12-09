@@ -1,10 +1,11 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
 
-import HeroText from '~/components/widgets/HeroText.astro';
+import Image from '~/components/common/Image.astro';
 import Stats from '~/components/widgets/Stats.astro';
 import MapEmbed from '~/components/MapEmbed.astro';
 
+import heroImage from '~/assets/images/st-louis-grid-hero.png';
 import { Content as AnalysisReport } from '../../analysis_report.md';
 import stats from '~/data/findings_stats.json';
 
@@ -18,15 +19,43 @@ const metadata = {
 ---
 
 <Layout metadata={metadata}>
-  <HeroText title="Data & Findings: Where St. Louis Likely Underreports Potholes">
-    <Fragment slot="subtitle">
-      The City of St. Louis publishes every pothole report submitted to its Citizens' Service Bureau. This project
-      matched {fmt(stats.tract_matched_reports)} of {fmt(stats.total_reports)} unique reports ({stats.year_min}–{
-        stats.year_max
-      }; full coverage from {stats.coverage_start}) to U.S. Census tracts, then compared report counts with each tract's
-      road mileage and its American Community Survey demographics: income, poverty, vehicle access, and internet access.
-    </Fragment>
-  </HeroText>
+  <!-- Hero: street-grid background image behind the headline -->
+
+  <section class="relative md:-mt-19 not-prose">
+    <div class="absolute inset-0 overflow-hidden" aria-hidden="true">
+      <Image
+        src={heroImage}
+        alt=""
+        class="h-full w-full object-cover object-center"
+        layout="cover"
+        widths={[400, 768, 1024, 2040]}
+        sizes="100vw"
+        loading="eager"
+        fetchpriority="high"
+        format="webp"
+      />
+      <div class="absolute inset-0 bg-black/60"></div>
+    </div>
+    <div class="relative max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="text-center pt-36 pb-28 md:pt-40 md:pb-24">
+        <h1
+          class="text-5xl md:text-6xl font-bold leading-tighter tracking-tighter mb-4 font-heading text-white intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade"
+        >
+          Data &amp; Findings: Where St. Louis Likely Underreports Potholes
+        </h1>
+        <p
+          class="text-xl text-slate-200 mb-6 max-w-3xl mx-auto intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade"
+        >
+          The City of St. Louis publishes every pothole report submitted to its Citizens' Service Bureau. This project
+          matched {fmt(stats.tract_matched_reports)} of {fmt(stats.total_reports)} unique reports ({stats.year_min}–{
+            stats.year_max
+          }; full coverage from {stats.coverage_start}) to U.S. Census tracts, then compared report counts with each
+          tract's road mileage and its American Community Survey demographics: income, poverty, vehicle access, and
+          internet access.
+        </p>
+      </div>
+    </div>
+  </section>
 
   <!-- Stats Widget ****************** -->
 
