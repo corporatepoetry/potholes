@@ -29,6 +29,15 @@ def md_table(df, headers=None):
     return "\n".join(out)
 
 
+MAP_URL = "/maps/stl_reporting_rates_map.html"
+
+
+def tract_link(name):
+    """Inline-HTML deep link into the map's ?tract= selector. Same-tab
+    navigation: Back returns to the report."""
+    return f'<a href="{MAP_URL}?tract={name}">{name}</a>'
+
+
 # --- 1. Assemble per-tract frame (same methodology as map_reporting_rates.py) --
 tracts = gpd.read_file("stl_tracts_shp/tl_2023_29_tract.shp")
 tracts = tracts.loc[tracts["COUNTYFP"] == "510", ["GEOID", "NAME", "geometry"]]
@@ -636,7 +645,7 @@ L += [
     "",
     md_table(
         low_ratio.assign(
-            Tract=low_ratio["NAME"],
+            Tract=low_ratio["NAME"].map(tract_link),
             **{
                 "Resid rpts/resid-mi": low_ratio["resid_rpts_per_resid_mile"].round(1),
                 "Major rpts/major-mi": low_ratio["major_rpts_per_major_mile"].round(1),
@@ -682,7 +691,7 @@ L += [
     "",
     md_table(
         priority.assign(
-            Tract=priority["NAME"],
+            Tract=priority["NAME"].map(tract_link),
             **{
                 "Reports": priority["total_reports"].astype(int),
                 "Resident rpts/mi": priority["public_reports_per_road_mile"].round(1),
@@ -711,10 +720,11 @@ L += [
     "surface currently-invisible road defects.",
     "",
     "Extremes for reference (all-channel rate): "
-    f"lowest rate = tract {bot_income['NAME']} "
+    f"lowest rate = tract {tract_link(bot_income['NAME'])} "
     f"({bot_income['reports_per_road_mile']:.1f}/mi, median income "
     f"${bot_income['median_hh_income']:,.0f}); highest = tract "
-    f"{top_income['NAME']} ({top_income['reports_per_road_mile']:.1f}/mi, "
+    f"{tract_link(top_income['NAME'])} "
+    f"({top_income['reports_per_road_mile']:.1f}/mi, "
     f"${top_income['median_hh_income']:,.0f}).",
     "",
     "## 5. North vs Central/South St. Louis (Delmar Divide)",

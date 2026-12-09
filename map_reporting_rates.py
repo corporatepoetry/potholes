@@ -1,4 +1,6 @@
 import json
+import os
+import shutil
 import sqlite3
 import pandas as pd
 import geopandas as gpd
@@ -9,6 +11,10 @@ from branca.element import Element, Figure
 DB_PATH = "stl_potholes.db"
 OUT_HTML = "stl_reporting_rates_map.html"
 STREET_EPSG = 2815  # NAD83(HARN) Missouri East, US feet — accurate lengths for STL
+# Zoom-out applied to a ?tract= deep link, in Leaflet zoom levels below the
+# tract's fitBounds zoom. 0 = tightest fit, 1 = half scale, 0.5 = ~70% scale.
+# Requires zoom_snap=0 on the Map (fractional zoom) to take non-integer values.
+SELECT_ZOOM_OFFSET = 0.125
 
 # --- 1. Tract polygons --------------------------------------------------------
 tracts = gpd.read_file("stl_tracts_shp/tl_2023_29_tract.shp")
@@ -174,7 +180,10 @@ TOOLTIP_ALIASES = [
 ]
 
 # --- 5. Layered choropleth -------------------------------------------------------
-m = folium.Map(location=[38.627, -90.24], zoom_start=12, tiles=None)
+# zoom_snap=0 enables fractional zoom so SELECT_ZOOM_OFFSET can be fractional
+m = folium.Map(
+    location=[38.627, -90.24], zoom_start=12, tiles=None, zoom_snap=0
+)
 folium.TileLayer("Esri.WorldStreetMap", name="Esri Streets").add_to(m)
 folium.TileLayer("Esri.WorldImagery", name="Esri Satellite", show=False).add_to(m)
 
@@ -340,14 +349,77 @@ toggle_js = (
     .replace("__RADIO_HTML__", radio_html_json)
 )
 
+# Deep-link support: ?tract=<NAME> highlights that census tract — a
+# white-cased dashed outline drawn above the active choropleth, a label,
+# and a zoom to its bounds. Every metric layer carries identical features,
+# so scanning whichever layer is on the map finds the polygon. Inert when
+# no ?tract= param is present.
+select_js = """
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    var MAP = __MAP__;
+    var tract = new URLSearchParams(window.location.search).get("tract");
+    if (!tract) { return; }
+    var match = null;
+    function scan(layer) {
+        if (match) { return; }
+        var f = layer.feature;
+        if (f && f.properties && String(f.properties.NAME) === tract) {
+            match = f;
+            return;
+        }
+        if (layer.eachLayer) { layer.eachLayer(scan); }
+    }
+    MAP.eachLayer(scan);
+    if (!match) {
+        console.warn("No census tract named '" + tract + "' on this map");
+        return;
+    }
+    var casing = L.geoJson(match, {
+        interactive: false,
+        style: {color: "#ffffff", weight: 7, opacity: 0.9, fill: false}
+    }).addTo(MAP);
+    L.geoJson(match, {
+        interactive: false,
+        style: {color: "#d81159", weight: 3.5, dashArray: "6 4", fill: false}
+    }).addTo(MAP);
+    // Label anchored at the midpoint of the tract's east edge, offset right
+    // so it sits beside the polygon rather than over it
+    L.tooltip({
+        permanent: true, direction: "right", offset: [10, 0],
+        className: "tract-select-label"
+    }).setLatLng([
+        casing.getBounds().getCenter().lat,
+        casing.getBounds().getEast()
+    ])
+      .setContent("Tract " + tract + " (selected)")
+      .addTo(MAP);
+    MAP.fitBounds(casing.getBounds().pad(0.4));
+    // SELECT_ZOOM_OFFSET zoom levels below the tight fit — each level = 50%
+    // scale. Requires zoomSnap: 0 on the map for fractional values.
+    MAP.setZoom(MAP.getZoom() - __ZOOM_OFFSET__);
+});
+</script>
+"""
+select_js = (
+    select_js.replace("__MAP__", m.get_name())
+    .replace("__ZOOM_OFFSET__", str(SELECT_ZOOM_OFFSET))
+)
+
 # get_root() is typed as Element, but for a Map it's always the Figure that
 # owns the .html container — narrow the type for the checker.
 root = m.get_root()
 assert isinstance(root, Figure)
-root.html.add_child(Element(legend_html + toggle_js))
+root.html.add_child(Element(legend_html + toggle_js + select_js))
 
 m.save(OUT_HTML)
 print(f"Saved {OUT_HTML}")
+
+# The site serves the map from /maps — keep the public copy in sync so it
+# can't drift from the regenerated root file (they diverged when copied by
+# hand).
+os.makedirs("public/maps", exist_ok=True)
+shutil.copy(OUT_HTML, os.path.join("public/maps", OUT_HTML))
 
 # --- 6. Console summary ---------------------------------------------------------
 g = gdf.sort_values("reports_per_road_mile")

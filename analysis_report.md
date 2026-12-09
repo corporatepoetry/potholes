@@ -1,5 +1,7 @@
 # Pothole Reporting Analysis — Statistical Report
 
+_Generated from `stl_potholes.db` by `generate_reports.py`._
+
 ## 1. Dataset overview
 
 - **71,844** pothole reports, **2008-09-08 → 2026-11-19**
@@ -104,16 +106,16 @@ Table restricted to the 24 tracts with ≥1 mile of major-class road (TIGER code
 
 | Tract | Resid rpts/resid-mi | Major rpts/major-mi | Resid/major ratio | Median income | % no-internet |
 |---|---|---|---|---|---|
-| 1256 | 30.9 | 291.4 | 0.11 | 75516 | 6.1 |
-| 1268 | 110.8 | 731.0 | 0.15 | 71649 | 10.0 |
-| 1278 | 59.8 | 323.8 | 0.18 | 21678 | 32.1 |
-| 1121 | 46.1 | 246.5 | 0.19 | 64651 | 7.1 |
-| 1276 | 57.6 | 284.0 | 0.2 | 82431 | 6.8 |
-| 1152 | 41.8 | 166.2 | 0.25 | 40060 | 18.8 |
-| 1269 | 44.3 | 160.1 | 0.28 | 46205 | 26.0 |
-| 1045 | 109.8 | 388.0 | 0.28 | 62917 | 3.3 |
-| 1081 | 33.4 | 107.6 | 0.31 | 42438 | 21.2 |
-| 1096 | 59.7 | 157.6 | 0.38 | 32102 | 26.3 |
+| <a href="/maps/stl_reporting_rates_map.html?tract=1256">1256</a> | 30.9 | 291.4 | 0.11 | 75516 | 6.1 |
+| <a href="/maps/stl_reporting_rates_map.html?tract=1268">1268</a> | 110.8 | 731.0 | 0.15 | 71649 | 10.0 |
+| <a href="/maps/stl_reporting_rates_map.html?tract=1278">1278</a> | 59.8 | 323.8 | 0.18 | 21678 | 32.1 |
+| <a href="/maps/stl_reporting_rates_map.html?tract=1121">1121</a> | 46.1 | 246.5 | 0.19 | 64651 | 7.1 |
+| <a href="/maps/stl_reporting_rates_map.html?tract=1276">1276</a> | 57.6 | 284.0 | 0.2 | 82431 | 6.8 |
+| <a href="/maps/stl_reporting_rates_map.html?tract=1152">1152</a> | 41.8 | 166.2 | 0.25 | 40060 | 18.8 |
+| <a href="/maps/stl_reporting_rates_map.html?tract=1269">1269</a> | 44.3 | 160.1 | 0.28 | 46205 | 26.0 |
+| <a href="/maps/stl_reporting_rates_map.html?tract=1045">1045</a> | 109.8 | 388.0 | 0.28 | 62917 | 3.3 |
+| <a href="/maps/stl_reporting_rates_map.html?tract=1081">1081</a> | 33.4 | 107.6 | 0.31 | 42438 | 21.2 |
+| <a href="/maps/stl_reporting_rates_map.html?tract=1096">1096</a> | 59.7 | 157.6 | 0.38 | 32102 | 26.3 |
 
 ## 3c. Spatial dependence & small denominators
 
@@ -143,25 +145,25 @@ Rates in the tracts with the fewest road miles are noisier (SD 55.3 vs 40.3), an
 
 | Tract | Reports | Resident rpts/mi | Est. gap | Median income | % no-internet | % below poverty | Priority |
 |---|---|---|---|---|---|---|---|
-| 1271 | 659 | 19.1 | 239 | 16529 | 39.7 | 38.0 | 0.946 |
-| 1063 | 308 | 14.2 | 154 | 27656 | 38.7 | 34.6 | 0.938 |
-| 1113 | 233 | 12.8 | 142 | 27870 | 37.9 | 29.1 | 0.91 |
-| 1102 | 218 | 22.0 | 110 | 25781 | 43.3 | 26.3 | 0.899 |
-| 1103 | 283 | 24.5 | 120 | 29167 | 37.6 | 36.9 | 0.865 |
-| 1212 | 278 | 16.1 | 128 | 30054 | 28.9 | 23.2 | 0.848 |
-| 1257 | 422 | 25.8 | 157 | 23879 | 12.3 | 46.8 | 0.841 |
-| 1101 | 288 | 26.4 | 103 | 30081 | 28.8 | 39.6 | 0.84 |
-| 1105 | 594 | 26.2 | 106 | 28229 | 32.3 | 23.4 | 0.832 |
-| 1072 | 225 | 14.6 | 137 | 29726 | 20.1 | 29.9 | 0.819 |
-| 1123 | 417 | 22.4 | 103 | 31765 | 16.4 | 27.7 | 0.817 |
-| 1270 | 972 | 29.5 | 390 | 23988 | 21.3 | 54.0 | 0.816 |
-| 1064 | 450 | 27.3 | 111 | 36000 | 15.4 | 32.1 | 0.8 |
-| 1081 | 438 | 15.2 | 383 | 42438 | 21.2 | 45.7 | 0.796 |
-| 1062 | 275 | 19.4 | 102 | 24219 | 8.7 | 63.6 | 0.793 |
+| <a href="/maps/stl_reporting_rates_map.html?tract=1271">1271</a> | 659 | 19.1 | 239 | 16529 | 39.7 | 38.0 | 0.946 |
+| <a href="/maps/stl_reporting_rates_map.html?tract=1063">1063</a> | 308 | 14.2 | 154 | 27656 | 38.7 | 34.6 | 0.938 |
+| <a href="/maps/stl_reporting_rates_map.html?tract=1113">1113</a> | 233 | 12.8 | 142 | 27870 | 37.9 | 29.1 | 0.91 |
+| <a href="/maps/stl_reporting_rates_map.html?tract=1102">1102</a> | 218 | 22.0 | 110 | 25781 | 43.3 | 26.3 | 0.899 |
+| <a href="/maps/stl_reporting_rates_map.html?tract=1103">1103</a> | 283 | 24.5 | 120 | 29167 | 37.6 | 36.9 | 0.865 |
+| <a href="/maps/stl_reporting_rates_map.html?tract=1212">1212</a> | 278 | 16.1 | 128 | 30054 | 28.9 | 23.2 | 0.848 |
+| <a href="/maps/stl_reporting_rates_map.html?tract=1257">1257</a> | 422 | 25.8 | 157 | 23879 | 12.3 | 46.8 | 0.841 |
+| <a href="/maps/stl_reporting_rates_map.html?tract=1101">1101</a> | 288 | 26.4 | 103 | 30081 | 28.8 | 39.6 | 0.84 |
+| <a href="/maps/stl_reporting_rates_map.html?tract=1105">1105</a> | 594 | 26.2 | 106 | 28229 | 32.3 | 23.4 | 0.832 |
+| <a href="/maps/stl_reporting_rates_map.html?tract=1072">1072</a> | 225 | 14.6 | 137 | 29726 | 20.1 | 29.9 | 0.819 |
+| <a href="/maps/stl_reporting_rates_map.html?tract=1123">1123</a> | 417 | 22.4 | 103 | 31765 | 16.4 | 27.7 | 0.817 |
+| <a href="/maps/stl_reporting_rates_map.html?tract=1270">1270</a> | 972 | 29.5 | 390 | 23988 | 21.3 | 54.0 | 0.816 |
+| <a href="/maps/stl_reporting_rates_map.html?tract=1064">1064</a> | 450 | 27.3 | 111 | 36000 | 15.4 | 32.1 | 0.8 |
+| <a href="/maps/stl_reporting_rates_map.html?tract=1081">1081</a> | 438 | 15.2 | 383 | 42438 | 21.2 | 45.7 | 0.796 |
+| <a href="/maps/stl_reporting_rates_map.html?tract=1062">1062</a> | 275 | 19.4 | 102 | 24219 | 8.7 | 63.6 | 0.793 |
 
 **Headline:** if every tract's residents reported at the citywide resident-channel exposure rate (52.4/mile), ~**5,746** additional resident reports would be expected across all tracts over ~14 years of full CSB coverage (~414/yr) — **2,485 (43%) of that estimated shortfall sits in the 15 priority tracts above.** That share is partly by construction, since priority is ranked partly on the same low resident rate that produces the gap; ranking on access barriers alone, the top 15 tracts hold 20%. If pothole density per road mile is similar across tracts, these are the tracts where promoting 311 reporting to the public is most likely to surface currently-invisible road defects.
 
-Extremes for reference (all-channel rate): lowest rate = tract 1081 (42.6/mi, median income $42,438); highest = tract 1051.98 (330.1/mi, $87,917).
+Extremes for reference (all-channel rate): lowest rate = tract <a href="/maps/stl_reporting_rates_map.html?tract=1081">1081</a> (42.6/mi, median income $42,438); highest = tract <a href="/maps/stl_reporting_rates_map.html?tract=1051.98">1051.98</a> (330.1/mi, $87,917).
 
 ## 5. North vs Central/South St. Louis (Delmar Divide)
 
