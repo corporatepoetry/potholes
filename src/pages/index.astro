@@ -24,7 +24,7 @@ const reportHowTo =
 <Layout metadata={metadata}>
   <!-- Hero: background image behind the headline -->
 
-  <section class="relative md:-mt-[76px] not-prose">
+  <section class="relative md:-mt-19 not-prose">
     <div class="absolute inset-0 overflow-hidden" aria-hidden="true">
       <Image
         src={heroImage}
@@ -56,7 +56,7 @@ const reportHowTo =
           class="text-xl text-slate-200 mb-6 max-w-3xl mx-auto intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade"
         >
           Anyone who drives in the City of St. Louis knows the cost of crumbling streets: blown tires, bent rims, and
-          suspension repairs. The City already has a solid system for reporting and repairing potholes — but not enough
+          suspension repairs. The City already has a solid system for reporting and repairing potholes—but not enough
           residents know about it or use it, and the neighborhoods with the worst roads report the least.
         </p>
         <div
@@ -93,7 +93,6 @@ const reportHowTo =
         width="512"
         height="913"
         class="border-0 overflow-hidden max-w-full mx-auto"
-        scrolling="no"
         allowfullscreen={true}
         allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
         title="Pothole awareness video"></iframe>
@@ -118,7 +117,7 @@ const reportHowTo =
       },
       {
         title:
-          'In Massachusetts, environmental-justice (EJ) communities are twice as likely to live near poor-condition roads (21% vs. 10%)',
+          'Environmental-justice (EJ) communities have been found to be twice as likely to live near poor-condition roads (21% vs. 10%)',
         amount: '2×',
       },
     ]}
@@ -136,11 +135,11 @@ const reportHowTo =
     ]}
   />
 
-  <!-- Features2 Widget: what the city already does -->
+  <!-- Existing city services -->
 
   <Features2
     title="The City's Existing Services Work"
-    subtitle="The infrastructure for fixing potholes already exists. The gap is elsewhere."
+    subtitle="The infrastructure for fixing potholes already exists. The problem is elsewhere."
     columns={3}
     items={[
       {
@@ -151,13 +150,13 @@ const reportHowTo =
       },
       {
         title: 'Reported potholes get fixed',
-        description: "The large majority of reports in the City's records end in a completed repair.",
+        description: "The vast majority of reports in the City's records end in a completed repair.",
         icon: 'tabler:checklist',
       },
       {
         title: 'The data is public',
         description:
-          'The City publishes a map of reported and repaired potholes along with its full service-request history.',
+          'The City publishes a map of reported and repaired potholes, along with its full service-request history.',
         icon: 'tabler:map-2',
         callToAction: {
           text: "Open the City's map",
@@ -173,23 +172,20 @@ const reportHowTo =
     </Fragment>
   </Features2>
 
-  <!-- Content Widget: the real gap -->
-
   <Content
     isReversed
     columns={2}
-    tagline="The Real Gap"
     title="Awareness and Reporting"
     subtitle="The City can only fix potholes it knows about. Lower-income, less-connected St. Louis tracts report problems less often — and research elsewhere finds such neighborhoods often need road repairs more."
     items={[
       {
         title: 'Less-connected tracts report less',
-        description: `In St. Louis, tracts with more households lacking internet file fewer reports per road mile (ρ = ${stats.no_internet_rho.toFixed(2).replace('-', '−')}). That link overlaps heavily with income, so internet access alone can't be singled out as the cause.`,
+        description: `In St. Louis, tracts with more households lacking Internet file fewer reports per road mile. That link overlaps heavily with income, so Internet access alone can't be singled out as the cause.`,
         icon: 'tabler:wifi-off',
       },
       {
         title: 'Lower-income tracts lean on the phone',
-        description: `In the lowest-income quarter of tracts, ${stats.phone_pct_q1}% of resident reports arrive by phone, vs. ${stats.phone_pct_q4}% in the highest-income quarter — so outreach has to promote the CSB phone line, not just the website.`,
+        description: `In the lowest-income quarter of tracts, ${stats.phone_pct_q1}% of resident reports arrive by phone, vs. ${stats.phone_pct_q4}% in the highest-income quarter. Outreach has to promote the CSB phone line, not just the website.`,
         icon: 'tabler:phone',
       },
     ]}
@@ -210,8 +206,7 @@ const reportHowTo =
 
   <Features2
     title="What Can Be Done"
-    subtitle="The fix isn't a new reporting system — it's getting more residents to use the one the City already runs. A proposal and petition ask the City to fund targeted outreach: billboards and post-repair signage in the neighborhoods that report the least. The cost is modest, and the potential benefit for every St. Louis driver is large."
-    tagline="Municipal Involvement"
+    subtitle="The fix isn't a new reporting system — it's getting more residents to use the one the City already runs. We propose the City fund targeted outreach: billboards and post-repair signage in the neighborhoods that report the least. The cost is modest, and the potential benefit for every St. Louis driver is large."
     columns={1}
     classes={{ items: 'max-w-xl mx-auto w-full' }}
     items={[

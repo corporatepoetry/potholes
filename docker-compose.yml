@@ -1,0 +1,11 @@
+services:
+  stl-pothole-site:
+    build: .
+    container_name: stl-pothole-site
+    restart: unless-stopped
+    networks:
+      - proxy-tier
+
+networks:
+  proxy-tier:
+    external: true

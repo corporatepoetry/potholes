@@ -18,10 +18,12 @@ const {
   <iframe
     src={src}
     title={title}
-    class="w-full h-[1000px] border border-slate-300 dark:border-slate-700 rounded-lg"
+    class="w-full h-250 border border-slate-300 dark:border-slate-700 rounded-lg"
     loading="lazy"></iframe>
   <figcaption class="text-sm text-muted mt-2 flex justify-between flex-wrap gap-2">
-    <span>{caption}</span>
+    <span>
+      {caption} Basemap tiles © Esri — Source: Esri, Maxar, Earthstar Geographics, and the GIS User Community.
+    </span>
     <a href={src} target="_blank" rel="noopener" class="text-primary dark:text-blue-400 hover:underline"
       >Open full-screen map ↗</a
     >

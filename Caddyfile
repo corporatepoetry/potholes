@@ -1,0 +1,8 @@
+# Static file server for the built Astro site.
+# The external Caddy reverse proxy on the proxy-tier network reaches this
+# container by name:  reverse_proxy stl-pothole-site:80
+:80 {
+	root * /srv
+	file_server
+	encode zstd gzip
+}

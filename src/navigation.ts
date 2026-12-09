@@ -7,12 +7,12 @@ export const headerData = {
       href: getPermalink('/'),
     },
     {
-      text: 'Data & Findings',
-      href: getPermalink('/findings'),
-    },
-    {
       text: 'Municipal Action',
       href: getPermalink('/municipal-action'),
+    },
+    {
+      text: 'Data & Findings',
+      href: getPermalink('/findings'),
     },
     {
       text: 'About the Project',
@@ -75,6 +75,6 @@ export const footerData = {
   secondaryLinks: [],
   socialLinks: [],
   footNote: `
-    ENGL 1100 Community Advocacy Project · St. Louis City pothole reporting, 2008–2026 CSB records & U.S. Census data
+    copyright © 2026 Josh Arnzen
   `,
 };

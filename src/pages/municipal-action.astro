@@ -18,7 +18,7 @@ const metadata = {
 <Layout metadata={metadata}>
   <!-- Hero: city hall background image behind the headline -->
 
-  <section class="relative md:-mt-[76px] not-prose">
+  <section class="relative md:-mt-19 not-prose">
     <div class="absolute inset-0 overflow-hidden" aria-hidden="true">
       <Image
         src={heroImage}
@@ -96,7 +96,7 @@ const metadata = {
       {
         title: 'Post-Repair Curb Signage',
         description:
-          'Disposable, upright-standing weather-resistant cardboard signs placed by repair crews immediately after patching a pothole — "Another pothole fixed by the City of St. Louis" alongside a QR code, short URL, and phone number. This closes the civic feedback loop on the street: showing passing drivers that reporting leads to tangible results, and introducing non-reporters to a service they may not know exists.',
+          'Disposable, upright-standing weather-resistant cardboard signs placed by repair crews immediately after patching a pothole: "Another pothole fixed by the City of St. Louis", alongside a QR code, short URL, and phone number. This closes the civic feedback loop on the street by showing passing drivers that reporting leads to tangible results, and introducing non-reporters to a service they may not know exists.',
         icon: 'tabler:sign-right',
       },
     ]}
@@ -123,15 +123,20 @@ const metadata = {
               rel="noopener">St. Louis Street Department — Street Division</a
             ></strong
           >
-          (Director of Streets &amp; Commissioner of Streets):
+          {' '}(Director of Streets &amp; Commissioner of Streets):
           <ul>
             <li>
               Authorize pothole repair crews to place disposable/inexpensive post-repair signage at completed work sites
               as a standard step in the patching workflow.
             </li>
             <li>
-              Incorporate Census-normalized underreporting data into proactive street inspection routes so
-              low-reporting, high-barrier neighborhoods receive equitable preventative maintenance.
+              Incorporate Census-normalized underreporting data into proactive street inspection routes so{' '}
+              <a
+                class="text-primary dark:text-blue-400 hover:underline"
+                href="/findings#4-suspected-underreporting--priority-outreach-areas"
+                >low-reporting, high-barrier neighborhoods</a
+              >{' '}
+              receive equitable preventative maintenance.
             </li>
           </ul>
         </li>
@@ -163,7 +168,7 @@ const metadata = {
               rel="noopener">Board of Aldermen — Transportation and Commerce Committee</a
             ></strong
           >
-          (and Ward Alders):
+          {' '}(and Ward Alders):
           <ul>
             <li>
               Endorse this targeted outreach framework and champion pilot funding — particularly for wards identified in
@@ -216,21 +221,17 @@ const metadata = {
     </div>
   </section>
 
-  <!-- Implementation plan & budget -->
+  <!-- Implementation plan -->
 
   <section class="px-4 py-16 sm:px-6 mx-auto lg:px-8 lg:py-20 max-w-4xl">
-    <h2 class="text-3xl font-bold font-heading tracking-tight text-heading mb-4">Implementation Plan &amp; Budget</h2>
-    <p class="text-muted mb-6">
-      The petition below asks the City to fund the campaign. It includes an exact plan for carrying it out and the
-      budget needed.
-    </p>
+    <h2 class="text-3xl font-bold font-heading tracking-tight text-heading mb-4">Implementation Plan</h2>
+
     <div class="prose prose-lg dark:prose-invert max-w-4xl">
       <table>
         <thead>
           <tr>
             <th>Item</th>
             <th>Plan</th>
-            <th>Estimated cost</th>
           </tr>
         </thead>
         <tbody>
@@ -238,32 +239,21 @@ const metadata = {
             <td>Billboards</td>
             <td>
               Rent billboard space in the priority underreporting tracts identified in the{' '}
-              <a href="/findings">data analysis</a>. Prices are easy to look up for specific areas.
+              <a href="/findings">data analysis</a>.
             </td>
-            <td><mark class="bg-amber-200 dark:bg-amber-800 px-1 rounded">TBD</mark></td>
           </tr>
           <tr>
             <td>Post-repair signage</td>
-            <td>
-              Print disposable, upright cardboard signs for crews to leave at completed repairs. Easy to price per unit.
-            </td>
-            <td><mark class="bg-amber-200 dark:bg-amber-800 px-1 rounded">TBD</mark></td>
+            <td> Print disposable, upright cardboard signs for crews to leave at completed repairs. </td>
           </tr>
           <tr>
             <td>Social media campaign</td>
             <td>Produce and promote a short video campaign on City social media channels.</td>
-            <td><mark class="bg-amber-200 dark:bg-amber-800 px-1 rounded">TBD</mark></td>
           </tr>
         </tbody>
       </table>
     </div>
     <!-- TODO: fill in cost estimates for each line item. -->
-
-    <h2 class="text-3xl font-bold font-heading tracking-tight text-heading mt-12 mb-4">Sign the Petition</h2>
-    <p class="text-muted">
-      <mark class="bg-amber-200 dark:bg-amber-800 px-1 rounded">Online petition link coming soon.</mark>
-    </p>
-    <!-- TODO: add online petition link. -->
 
     <div
       class="border-l-4 border-primary bg-blue-50 dark:bg-slate-800 dark:border-blue-400 px-5 py-4 rounded-r-lg mt-12"
