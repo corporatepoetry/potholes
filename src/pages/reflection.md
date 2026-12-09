@@ -43,7 +43,7 @@ The data analysis and interactive map generation involved the tooling above; usi
 
 As noted above, LLMs were used throughout this project. I interpreted the assignment description's admonition regarding the use of generative AI to apply to non-technical elements only (read: the English-language components); modern software engineering (including websites) typically involves substantial use of these tools, and I felt that my chosen methodology of using LLMs for statistical analysis and website code generation would produce a superior final product to what I might have created using a "Google Sites"–style, template-based approach. Ultimately, I believe my use of generative AI in this project is a good-faith application of the available technology to produce the best results, given a student's limited time. My general apprehension regarding LLM usage for human expression has already been presented in my Unit 2 essay; however, I'm a firm believer in their utility in technical contexts—specifically, for computer language generation, database preparation, etc. (the way I've used them here).
 
-Further, detailed explication on the prompts used can be provided upon request. All project code can be found at its Github project page (while I haven't open-sourced it, the code is freely available/visible nonetheless).
+Further, detailed explication on the prompts used can be provided upon request. All project code can be found at its [Github project page](https://github.com/corporatepoetry/potholes) (while I haven't open-sourced it, the code is freely available/visible nonetheless). Additionally, most of the (non-code) website materials originated with Word documents; these can be provided upon request as well.
 
 ---
 
