@@ -22,8 +22,20 @@ export const headerData = {
           href: getPermalink('/essay'),
         },
         {
-          text: 'Reflection & Works Cited',
-          href: getPermalink('/reflection'),
+          text: 'Reflection',
+          href: getPermalink('/reflection#reflection'),
+        },
+        {
+          text: 'Tooling and Methods Used',
+          href: getPermalink('/reflection#notes-on-the-tooling-and-methods-used'),
+        },
+        {
+          text: 'AI/LLM Usage',
+          href: getPermalink('/reflection#aillm-usage'),
+        },
+        {
+          text: 'Works Cited',
+          href: getPermalink('/reflection#works-cited'),
         },
       ],
     },

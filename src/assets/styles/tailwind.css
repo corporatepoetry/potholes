@@ -70,6 +70,12 @@
   @apply btn border-none shadow-none text-muted hover:text-gray-900 dark:text-gray-400 dark:hover:text-white;
 }
 
+/* Anchor jumps (#section links) land below the ~76px sticky header instead of
+   sliding the target heading underneath it */
+html {
+  scroll-padding-top: 5.5rem;
+}
+
 /* Sticky header: solid page background on phones, translucent page background with blur on desktop. */
 #header.scroll > div:first-child {
   @apply bg-page lg:backdrop-blur-md;

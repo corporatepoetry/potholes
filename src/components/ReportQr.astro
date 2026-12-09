@@ -1,0 +1,27 @@
+---
+import Image from '~/components/common/Image.astro';
+import qrImage from '~/assets/images/report-pothole-qr.png';
+
+interface Props {
+  /** Caption under the QR code. */
+  caption?: string;
+}
+
+const { caption = 'On your phone? Scan to report a pothole' } = Astro.props;
+
+const reportUrl =
+  'https://www.stlouis-mo.gov/government/departments/street/street-division/potholes/report-a-pothole.cfm';
+---
+
+<!-- QR stays on a white card regardless of theme — scanners need the contrast -->
+<a href={reportUrl} target="_blank" rel="noopener" class="group inline-flex flex-col items-center gap-2">
+  <Image
+    src={qrImage}
+    alt="QR code linking to the City of St. Louis report-a-pothole form"
+    width={144}
+    height={144}
+    format="png"
+    class="w-36 h-36 rounded-xl bg-white p-2.5 shadow-md transition-transform group-hover:scale-105"
+  />
+  <span class="text-xs font-semibold tracking-wide uppercase opacity-80 group-hover:opacity-100">{caption}</span>
+</a>

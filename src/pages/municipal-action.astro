@@ -4,6 +4,7 @@ import Layout from '~/layouts/PageLayout.astro';
 import Features2 from '~/components/widgets/Features2.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
 import Image from '~/components/common/Image.astro';
+import ReportQr from '~/components/ReportQr.astro';
 
 import heroImage from '~/assets/images/city_hall-hero.png';
 import stats from '~/data/findings_stats.json';
@@ -283,5 +284,9 @@ const metadata = {
       The reporting system, the repair crews, and the public data are in place. What it needs is a push — and a modest
       media budget.
     </Fragment>
+
+    <div class="mt-6 flex justify-center">
+      <ReportQr />
+    </div>
   </CallToAction>
 </Layout>

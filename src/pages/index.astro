@@ -9,6 +9,7 @@ import CallToAction from '~/components/widgets/CallToAction.astro';
 import Note from '~/components/widgets/Note.astro';
 import Image from '~/components/common/Image.astro';
 import Button from '~/components/ui/Button.astro';
+import ReportQr from '~/components/ReportQr.astro';
 import stats from '~/data/findings_stats.json';
 
 import heroImage from '~/assets/images/pothole-hero.png';
@@ -75,6 +76,11 @@ const reportHowTo =
             href="/findings"
             class="w-full text-white border-white hover:bg-white/10 hover:border-white dark:text-white dark:border-white"
           />
+        </div>
+        <div
+          class="mt-8 flex justify-center intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade"
+        >
+          <ReportQr />
         </div>
       </div>
     </div>
@@ -239,5 +245,9 @@ const reportHowTo =
     <Fragment slot="subtitle">
       Report the next pothole you hit — and help spread the word in the neighborhoods that report the least.
     </Fragment>
+
+    <div class="mt-6 flex justify-center">
+      <ReportQr />
+    </div>
   </CallToAction>
 </Layout>
