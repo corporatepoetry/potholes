@@ -76,6 +76,23 @@ html {
   scroll-padding-top: 5.5rem;
 }
 
+/* Pages with a dark hero (marked [data-dark-hero]): at md+ the hero slides under
+   the transparent sticky header (md:-mt-19), so force light header text while it
+   is transparent. Once scrolled (.scroll) or with the mobile menu open
+   (.expanded), the header paints bg-page and themed colors return. Below md the
+   hero starts under the header, so themed text stays. */
+@media (width >= 48rem) {
+  #header.has-dark-hero:not(.scroll):not(.expanded) .aw-header-inner,
+  #header.has-dark-hero:not(.scroll):not(.expanded) .aw-header-inner :is(a, button, span) {
+    color: #fff;
+  }
+
+  /* Dropdown panels keep their light background; restore default link color. */
+  #header.has-dark-hero:not(.scroll):not(.expanded) .dropdown-menu a {
+    color: var(--aw-color-text-default);
+  }
+}
+
 /* Sticky header: solid page background on phones, translucent page background with blur on desktop. */
 #header.scroll > div:first-child {
   @apply bg-page lg:backdrop-blur-md;

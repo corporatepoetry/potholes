@@ -75,7 +75,7 @@ const persistKey = `header-${Array.from(
     <div class="absolute inset-0"></div>
     <div
       class:list={[
-        'relative text-default py-3 px-3 lg:px-6 mx-auto w-full',
+        'relative aw-header-inner text-default py-3 px-3 lg:px-6 mx-auto w-full',
         {
           'lg:flex lg:justify-between': position !== 'center',
         },
@@ -201,6 +201,7 @@ const persistKey = `header-${Array.from(
     private onPageLoad = () => {
       this.updateActiveLinks();
       this.closeOpenDropdown();
+      this.updateHeroState();
     };
 
     connectedCallback() {
@@ -213,6 +214,7 @@ const persistKey = `header-${Array.from(
       // the server-rendered `aw-link-active` class would go stale. Re-compute it
       // on every navigation (astro:page-load fires on load and after each swap).
       this.updateActiveLinks();
+      this.updateHeroState();
       document.addEventListener('astro:page-load', this.onPageLoad);
 
       const closeMenu = () => {
@@ -279,6 +281,16 @@ const persistKey = `header-${Array.from(
       if (this.onScroll) document.removeEventListener('scroll', this.onScroll);
       if (this.mql && this.onMqlChange) this.mql.removeEventListener('change', this.onMqlChange);
       document.removeEventListener('astro:page-load', this.onPageLoad);
+    }
+
+    // Pages whose hero slides under the transparent header mark it with
+    // [data-dark-hero]; flag the header so CSS can force light nav text only
+    // while the header sits over a dark image.
+    private updateHeroState() {
+      this.querySelector<HTMLElement>('#header')?.classList.toggle(
+        'has-dark-hero',
+        document.querySelector('[data-dark-hero]') !== null
+      );
     }
 
     // With `transition:persist` the header (and its focus) survives client-side

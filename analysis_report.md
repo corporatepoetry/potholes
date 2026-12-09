@@ -1,7 +1,5 @@
 # Pothole Reporting Analysis — Statistical Report
 
-_Generated from `stl_potholes.db` by `generate_reports.py`._
-
 ## 1. Dataset overview
 
 - **71,844** pothole reports, **2008-09-08 → 2026-11-19**

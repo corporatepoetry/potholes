@@ -21,7 +21,7 @@ const metadata = {
 <Layout metadata={metadata}>
   <!-- Hero: street-grid background image behind the headline -->
 
-  <section class="relative md:-mt-19 not-prose">
+  <section class="relative md:-mt-19 not-prose" data-dark-hero>
     <div class="absolute inset-0 overflow-hidden" aria-hidden="true">
       <Image
         src={heroImage}
@@ -46,7 +46,7 @@ const metadata = {
         <p
           class="text-xl text-slate-200 mb-6 max-w-3xl mx-auto intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade"
         >
-          The City of St. Louis publishes every pothole report submitted to its Citizens' Service Bureau. This project
+          The City of St. Louis publishes every pothole report submitted to its Citizens' Service Bureau (CSV). This project
           matched {fmt(stats.tract_matched_reports)} of {fmt(stats.total_reports)} unique reports ({stats.year_min}–{
             stats.year_max
           }; full coverage from {stats.coverage_start}) to U.S. Census tracts, then compared report counts with each
@@ -113,7 +113,6 @@ const metadata = {
   <!-- Full analytical report -->
 
   <section class="px-4 py-16 sm:px-6 mx-auto lg:px-8 lg:py-20 max-w-4xl">
-    <h2 class="text-3xl font-bold font-heading tracking-tight text-heading">Full Analytical Report</h2>
     <div
       class="mx-auto prose prose-lg max-w-4xl dark:prose-invert dark:prose-headings:text-slate-300 prose-headings:font-heading prose-headings:leading-tighter prose-headings:tracking-tighter prose-headings:font-bold prose-a:text-primary dark:prose-a:text-blue-400 prose-img:rounded-md prose-img:shadow-lg mt-8"
     >

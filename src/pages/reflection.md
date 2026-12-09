@@ -6,12 +6,12 @@ layout: ../layouts/MarkdownLayout.astro
 
 The implementation of this project involved considerable use of third-party resources:
 
-- **Devin Desktop** — Used for base website generation (I wanted greater control over the output product and access to more sophisticated facilities than Google Sites or another online provider would've provided). This enabled the employment of LLMs (in this case, I did the majority of work using Cognition AI's SWE-2 High model, an inexpensive LLM optimized for software engineering).
-- **JetBrains WebStorm** — An integrated development environment (IDE) for web development projects, which I used in concert with Cognition AI's Windsurf plugin (using the aforementioned SWE-2 model).
-- **Astro** — As mentioned above, this was the web framework I used to deliver the content, served via Node.js in a Docker container.
-- **AstroWind** — Base website template, which appeared to be a good fit for this project. I'm pleased with the results.
-- **Claude Opus 5.5** — Used as a second arbiter/reviewer of the output from the SWE-2 model used to produce the base interactive map and statistical reporting.
-- **SQLite** — The database used to store/query the US Census and St. Louis City pothole data (a perfect fit for this project, which didn't involve massive amounts of data or require a multi-user database environment).
+- [**Devin Desktop**](https://devin.ai/desktop) — Used for base website generation (I wanted greater control over the output product and access to more sophisticated facilities than Google Sites or another online provider would've provided). This enabled the employment of LLMs (in this case, I did the majority of work using [Cognition AI's SWE-2 High model](https://cognition.com/blog/swe-2), an inexpensive LLM optimized for software engineering).
+- [**JetBrains WebStorm**](https://www.jetbrains.com/webstorm/) — An integrated development environment (IDE) for web development projects, which I used in concert with Cognition AI's [Windsurf plugin](https://plugins.jetbrains.com/plugin/20540-windsurf-plugin-for-python-js-java-go--/) (using the aforementioned SWE-2 model).
+- [**Astro**](https://astro.build/) — As mentioned above, this was the web framework I used to deliver the content, served via [Node.js](https://nodejs.org/en) in a [Docker](https://www.docker.com/) container.
+- [**AstroWind**](https://github.com/arthelokyo/astrowind) — Base website template, which appeared to be a good fit for this project. I'm pleased with the results.
+- [**Claude Opus 5.5**](https://www.anthropic.com/claude/opus) — Used as a second arbiter/reviewer of the output from the SWE-2 model used to produce the base interactive map and statistical reporting.
+- [**SQLite**](https://www.sqlite.org/) — The database used to store/query the US Census and St. Louis City pothole data (a perfect fit for this project, which didn't involve massive amounts of data or require a multi-user database environment).
 
 The data analysis and interactive map generation involved the tooling above; using it, I had SWE-2 build out the "core" Astro/AstroWind website, based on my introductory essay, along with the outputs of my Python-generated statistical report, then integrated the interactive map produced from St. Louis City and U.S. Census data, edited/inserted text where applicable, embedded the funny video and hero images, my sources, and generally iterated on this to produce the final result.
 

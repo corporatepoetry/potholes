@@ -19,7 +19,7 @@ const metadata = {
 <Layout metadata={metadata}>
   <!-- Hero: city hall background image behind the headline -->
 
-  <section class="relative md:-mt-19 not-prose">
+  <section class="relative md:-mt-19 not-prose" data-dark-hero>
     <div class="absolute inset-0 overflow-hidden" aria-hidden="true">
       <Image
         src={heroImage}
@@ -36,11 +36,6 @@ const metadata = {
     </div>
     <div class="relative max-w-5xl mx-auto px-4 sm:px-6">
       <div class="text-center pt-36 pb-28 md:pt-40 md:pb-24">
-        <p
-          class="text-base text-blue-200 font-bold tracking-wide uppercase intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade"
-        >
-          Municipal Involvement
-        </p>
         <h1
           class="text-5xl md:text-6xl font-bold leading-tighter tracking-tighter mb-6 font-heading text-white intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade"
         >
