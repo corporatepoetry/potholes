@@ -8,7 +8,7 @@ The implementation of this project involved considerable use of third-party reso
 
 - [**Devin Desktop**](https://devin.ai/desktop) — Used for base website generation (I wanted greater control over the output product and access to more sophisticated facilities than Google Sites or another online provider would've provided). This enabled the employment of LLMs (in this case, I did the majority of work using [Cognition AI's SWE-2 High model](https://cognition.com/blog/swe-2), an inexpensive LLM optimized for software engineering).
 - [**JetBrains WebStorm**](https://www.jetbrains.com/webstorm/) — An integrated development environment (IDE) for web development projects, which I used in concert with Cognition AI's [Windsurf plugin](https://plugins.jetbrains.com/plugin/20540-windsurf-plugin-for-python-js-java-go--/) (using the aforementioned SWE-2 model).
-- [**Astro**](https://astro.build/) — As mentioned above, this was the web framework I used to deliver the content, served via [Node.js](https://nodejs.org/en) in a [Docker](https://www.docker.com/) container.
+- [**Astro**](https://astro.build/) — The web framework used to deliver the content, served via [Node.js](https://nodejs.org/en) in a [Docker](https://www.docker.com/) container.
 - [**AstroWind**](https://github.com/arthelokyo/astrowind) — Base website template, which appeared to be a good fit for this project. I'm pleased with the results.
 - [**Claude Opus 5.5**](https://www.anthropic.com/claude/opus) — Used as a second arbiter/reviewer of the output from the SWE-2 model used to produce the base interactive map and statistical reporting.
 - [**SQLite**](https://www.sqlite.org/) — The database used to store/query the US Census and St. Louis City pothole data (a perfect fit for this project, which didn't involve massive amounts of data or require a multi-user database environment).
@@ -45,7 +45,7 @@ Further, detailed explication on the prompts used can be provided upon request. 
 - <a id="cite-offenhuber"></a>Offenhuber, D. (2014). Infrastructure legibility: A comparative analysis of Open311-based citizen feedback systems. _Cambridge Journal of Regions, Economy and Society, 8_(1), 93–112. https://doi.org/10.1093/cjres/rsu001
 - <a id="cite-okte"></a>Okte, E., Boakye, J., & Behrend, M. (2024). A quantitative methodology for measuring the social sustainability of pavement deterioration. _Scientific Reports, 14_, 2112. https://doi.org/10.1038/s41598-024-52655-7
 - <a id="cite-insurance-advocate"></a>Potholes cost industry deeply. (2015, March 31). _Insurance Advocate_, 16–17.
-- <a id="cite-waymo"></a>Waymo robotaxis have a side hustle: Reporting potholes. (2026, April 27). _Automotive News, 101_(7244), 26.
+- <a id="cite-waymo"></a>Waymo robotaxis have a side hustle: Reporting potholes. (2026, April 27). _Automotive News, 101_ (7244), 26.
 
 </div>
 
@@ -69,4 +69,4 @@ In a scenario where I had more time, I would thus open-source this project and a
 
 Additionally, I would refine my approach a little, in that I would address the general public more thoroughly, and use the results to address municipal authorities in a less-abstruse/statistical manner (while there are certainly some very intelligent / statistically-inclined figures in any large municipal government, trotting out p-values, etc. isn't necessarily the most effective approach for speaking to them at-large).
 
-Finally, I would also include St. Louis County and its services. In the interest of time and to maintain focus, I only incorporated St. Louis City services, but there can frequently be confusion as to where the city limits end and the county begins, and these use different means of contact, involve different statistics (though, doubtless, many areas within the county are also underserved and could use the same treatment), involve different governance, and employing a mechanism whereby the same site could be used to determine a user's location (of course with the user's permission) to route them automatically to the proper point of contact would greatly increase the site's utility.
+Finally, I would also include St. Louis County and its services. In the interest of time and to maintain focus, I only incorporated St. Louis City services, but there can frequently be confusion as to where the city limits end and the county begins, and these use different means of contact, involve different statistics (though, doubtless, many areas within the county are also underserved and could use the same treatment), and involve different governance. Employing a mechanism whereby the same site could be used to determine a user's location (of course with the user's permission) to route them automatically to the proper point of contact would greatly increase the site's utility.
