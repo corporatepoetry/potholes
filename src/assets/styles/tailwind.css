@@ -178,9 +178,21 @@ html {
 .works-cited ul {
   padding-left: 0;
 }
-.works-cited li {
+.works-cited ul li {
   padding-left: 2rem;
   text-indent: -2rem;
   list-style: none;
   margin-bottom: 0.75rem;
+}
+/* Superscript footnote markers: small gap after preceding link/text. */
+.works-cited sup {
+  margin-left: 0.2em;
+}
+/* Numbered footnotes at the bottom of Works Cited (Tailwind preflight resets ol markers). */
+.works-cited .footnotes {
+  list-style: decimal;
+  padding-left: 1.5rem;
+}
+.works-cited .footnotes li::marker {
+  font-size: 0.875rem;
 }

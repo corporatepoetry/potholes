@@ -14,7 +14,7 @@ const signed = (n: number) => n.toFixed(2).replace('-', '−');
 
 const metadata = {
   title: 'Data & Findings',
-  description: `Where St. Louis likely underreports potholes: ${fmt(stats.total_reports)} CSB reports (${stats.year_min}–${stats.year_max}) joined with U.S. Census tract data on income, poverty, vehicle access, and internet access.`,
+  description: `Where St. Louis likely underreports potholes: ${fmt(stats.total_reports)} CSB reports (${stats.year_min}–${stats.year_max}) joined with U.S. Census tract data on income, poverty, vehicle access, and Internet access.`,
 };
 ---
 
@@ -51,7 +51,7 @@ const metadata = {
             stats.year_max
           }; full coverage from {stats.coverage_start}) to U.S. Census tracts, then compared report counts with each
           tract's road mileage and its American Community Survey demographics: income, poverty, vehicle access, and
-          internet access.
+          Internet access.
         </p>
       </div>
     </div>
@@ -68,7 +68,7 @@ const metadata = {
       },
       {
         title:
-          "Correlation between a tract's share of households without internet and its reporting rate — a tract-level link that overlaps heavily with income",
+          "Correlation between a tract's share of households without Internet and its reporting rate — a tract-level link that overlaps heavily with income",
         amount: `ρ = ${signed(stats.no_internet_rho)}`,
       },
       {
@@ -105,7 +105,7 @@ const metadata = {
     <h2 class="text-3xl font-bold font-heading tracking-tight text-heading mb-4">Explore the Data</h2>
     <p class="text-muted mb-2">
       This map combines the City's pothole reports with U.S. Census data (road miles, household income, population,
-      internet access, and more) for each census tract.
+      Internet access, and more) for each census tract.
     </p>
     <MapEmbed />
   </section>
