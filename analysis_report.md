@@ -205,7 +205,3 @@ Near-zero pre-2013 volumes reflect CSB data coverage onset rather than pothole-f
 - Reporting-gap estimates assume uniform pothole density per road mile, so they are model-dependent: an under-estimate where pavement is worse (Cook et al., 2024 find more potholes in lower-income Houston tracts) and an over-estimate where it is better — not a forecast.
 - All findings are tract-level associations; they do not describe the behavior of individual residents or households (ecological fallacy).
 - `outreach_priority` is a heuristic ranking for resource allocation, not a causal estimate of underreporting.
-
----
-
-*<sup>1</sup> CSB: Citizens' Service Bureau — the City of St. Louis's 311-style intake and dispatch system for non-emergency service requests; every record in this dataset is a CSB service-request record.*
