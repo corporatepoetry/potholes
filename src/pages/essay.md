@@ -1,6 +1,6 @@
 ---
 layout: ../layouts/MarkdownLayout.astro
-title: Introductory Essay
+title: Introduction
 ---
 
 ## What the Research Shows
@@ -15,11 +15,11 @@ In St. Louis, phone calls make up a much larger share of resident pothole report
 
 My own primary research, an analysis of the City of St. Louis' pothole reports joined with U.S. Census data, is presented on the [Data & Findings](/findings) page.
 
-## How I Came to This Idea
+## Inspiration
 
 I came to this idea simply from my experience driving in St. Louis. I've lived here for just over 3 years now, and in that time I've learned to expect a tire replacement (and occasional rim correction) roughly every 3 or 4 months. Discussion with other locals has demonstrated my experience to be far from atypical; this is a well-known problem.
 
-## What Inspires My Advocacy
+## What Inspires *My* Advocacy
 
 My advocacy is predicated upon the understanding that personal inconveniences, scaled out to everyone in an entire region, represent legitimate opportunities to improve the quality of life of the local human collective. While my own experiences with pothole-induced repairs have certainly been frustrating, I don't doubt that, for some in less-fortunate financial positions, such exigencies have been absolutely debilitating.
 

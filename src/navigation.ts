@@ -7,6 +7,10 @@ export const headerData = {
       href: getPermalink('/'),
     },
     {
+      text: 'Introduction',
+      href: getPermalink('/essay'),
+    },
+    {
       text: 'Municipal Action',
       href: getPermalink('/municipal-action'),
     },
@@ -17,10 +21,6 @@ export const headerData = {
     {
       text: 'About the Project',
       links: [
-        {
-          text: 'Introductory Essay',
-          href: getPermalink('/essay'),
-        },
         {
           text: 'Tooling and Methods Used',
           href: getPermalink('/reflection#notes-on-the-tooling-and-methods-used'),
@@ -62,7 +62,7 @@ export const footerData = {
     {
       title: 'About',
       links: [
-        { text: 'Introductory Essay', href: getPermalink('/essay') },
+        { text: 'Introduction', href: getPermalink('/essay') },
         { text: 'Reflection & Works Cited', href: getPermalink('/reflection') },
       ],
     },
