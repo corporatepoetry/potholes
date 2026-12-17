@@ -47,7 +47,6 @@ Further, detailed explication on the prompts used can be provided upon request. 
 - <a id="cite-offenhuber"></a>Offenhuber, D. (2014). Infrastructure legibility: A comparative analysis of Open311-based citizen feedback systems. _Cambridge Journal of Regions, Economy and Society, 8_(1), 93–112. https://doi.org/10.1093/cjres/rsu001<sup><a id="fnref-offenhuber" href="#fn-offenhuber">1</a></sup>
 - <a id="cite-okte"></a>Okte, E., Boakye, J., & Behrend, M. (2024). A quantitative methodology for measuring the social sustainability of pavement deterioration. _Scientific Reports, 14_, 2112. https://doi.org/10.1038/s41598-024-52655-7
 - <a id="cite-insurance-advocate"></a>Potholes cost industry deeply. (2015, March 31). _Insurance Advocate_, 16–17.
-- <a id="cite-waymo"></a>Waymo robotaxis have a side hustle: Reporting potholes. (2026, April 27). _Automotive News, 101_ (7244), 26.
 
 <ol class="footnotes">
   <li id="fn-offenhuber">This source can be accessed via UMSL Libraries at <a href="https://research.ebsco.com/c/whjebw/viewer/pdf/6xocpcizu5">https://research.ebsco.com/c/whjebw/viewer/pdf/6xocpcizu5</a> (to fulfill requirement that one scholarly source be found via UMSL library databases).
