@@ -502,7 +502,8 @@ barrier_gap_share = 100 * barrier_top["report_gap"].sum() / total_gap
 # --- 3. Render report ------------------------------------------------------------
 L = []
 L += [
-    "# Pothole Reporting Analysis — Statistical Report",
+    '# Pothole Reporting Analysis — Statistical Report&thinsp;'
+    '<sup style="font-size: 0.6em"><a href="/reflection#report-verbiage">2</a></sup>',
     "",
     f"_Generated from `stl_potholes.db` by `generate_reports.py`._",
     "",

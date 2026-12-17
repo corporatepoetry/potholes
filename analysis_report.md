@@ -1,4 +1,4 @@
-# Pothole Reporting Analysis — Statistical Report
+# Pothole Reporting Analysis — Statistical Report&thinsp;<sup style="font-size: 0.6em"><a href="/reflection#report-verbiage">2</a></sup>
 
 ## 1. Dataset overview
 
